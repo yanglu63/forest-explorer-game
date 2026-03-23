@@ -2952,13 +2952,34 @@
             const isMoving = keys['ArrowUp'] || keys['ArrowDown'] || keys['ArrowLeft'] || keys['ArrowRight'] ||
                              keys['w'] || keys['W'] || keys['s'] || keys['S'] || keys['a'] || keys['A'] || keys['d'] || keys['D'];
 
-            if (!isMoving) {
-                player.energy = Math.min(player.maxEnergy, player.energy + 20);
-                updateUI();
-                showMessage("休息中... 体力恢复了。");
-            } else {
+            if (isMoving) {
                 showMessage("移动时无法休息！");
+                return;
             }
+
+            // Check if player is near any rest point
+            let isNearRestPoint = false;
+            for (let restPoint of restPoints) {
+                const dx = restPoint.x - player.x;
+                const dy = restPoint.y - player.y;
+                const distance = Math.sqrt(dx*dx + dy*dy);
+
+                if (distance < TILE_SIZE * 1.5) {
+                    isNearRestPoint = true;
+                    break;
+                }
+            }
+
+            if (!isNearRestPoint) {
+                showMessage("需要在休息点附近才能休息！");
+                return;
+            }
+
+            // Player is not moving and near a rest point
+            player.energy = Math.min(player.maxEnergy, player.energy + 30);
+            player.health = Math.min(player.maxHealth, player.health + 5);
+            updateUI();
+            showMessage("在休息点休息... 体力恢复了30点，生命值恢复了5点。");
         }
 
         // ====================
