@@ -1,0 +1,3093 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>森林探索者</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Microsoft YaHei', 'SimHei', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a472a 0%, #0c2d1a 100%);
+            color: #f0f0f0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 1200px;
+        }
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px #00ff88;
+            color: #ffffff;
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a0ffc8;
+            margin-bottom: 30px;
+        }
+        .game-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            width: 100%;
+            max-width: 1400px;
+        }
+
+        /* Fullscreen styles */
+        .game-container:fullscreen {
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: none !important;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a472a 0%, #0c2d1a 100%);
+            border-radius: 0;
+            gap: 40px;
+            flex-wrap: nowrap;
+            justify-content: space-between;
+        }
+
+        .game-container:-webkit-full-screen {
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: none !important;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a472a 0%, #0c2d1a 100%);
+            border-radius: 0;
+            gap: 40px;
+            flex-wrap: nowrap;
+            justify-content: space-between;
+        }
+
+        .game-container:-moz-full-screen {
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: none !important;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a472a 0%, #0c2d1a 100%);
+            border-radius: 0;
+            gap: 40px;
+            flex-wrap: nowrap;
+            justify-content: space-between;
+        }
+
+        .game-container:-ms-fullscreen {
+            width: 100vw !important;
+            height: 100vh !important;
+            max-width: none !important;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a472a 0%, #0c2d1a 100%);
+            border-radius: 0;
+            gap: 40px;
+            flex-wrap: nowrap;
+            justify-content: space-between;
+        }
+
+        /* Adjust game area in fullscreen */
+        .game-container:fullscreen .game-area {
+            flex: 3;
+            min-width: 0;
+        }
+
+        .game-container:-webkit-full-screen .game-area {
+            flex: 3;
+            min-width: 0;
+        }
+
+        .game-container:-moz-full-screen .game-area {
+            flex: 3;
+            min-width: 0;
+        }
+
+        .game-container:-ms-fullscreen .game-area {
+            flex: 3;
+            min-width: 0;
+        }
+
+        /* Adjust sidebar in fullscreen */
+        .game-container:fullscreen .sidebar {
+            flex: 1;
+            max-width: 400px;
+            max-height: 100vh;
+            overflow-y: auto;
+            padding: 10px;
+            gap: 15px;
+        }
+
+        .game-container:-webkit-full-screen .sidebar {
+            flex: 1;
+            max-width: 400px;
+            max-height: 100vh;
+            overflow-y: auto;
+            padding: 10px;
+            gap: 15px;
+        }
+
+        .game-container:-moz-full-screen .sidebar {
+            flex: 1;
+            max-width: 400px;
+            max-height: 100vh;
+            overflow-y: auto;
+            padding: 10px;
+            gap: 15px;
+        }
+
+        .game-container:-ms-fullscreen .sidebar {
+            flex: 1;
+            max-width: 400px;
+            max-height: 100vh;
+            overflow-y: auto;
+            padding: 10px;
+            gap: 15px;
+        }
+
+        /* Adjust panels in fullscreen sidebar */
+        .game-container:fullscreen .sidebar .panel {
+            padding: 15px;
+        }
+
+        .game-container:-webkit-full-screen .sidebar .panel {
+            padding: 15px;
+        }
+
+        .game-container:-moz-full-screen .sidebar .panel {
+            padding: 15px;
+        }
+
+        .game-container:-ms-fullscreen .sidebar .panel {
+            padding: 15px;
+        }
+
+        /* Adjust game canvas container in fullscreen */
+        .game-container:fullscreen .game-canvas-container {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            max-height: calc(100vh - 100px);
+            aspect-ratio: 1000/700; /* Maintain original aspect ratio */
+        }
+
+        .game-container:-webkit-full-screen .game-canvas-container {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            max-height: calc(100vh - 100px);
+            aspect-ratio: 1000/700;
+        }
+
+        .game-container:-moz-full-screen .game-canvas-container {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            max-height: calc(100vh - 100px);
+            aspect-ratio: 1000/700;
+        }
+
+        .game-container:-ms-fullscreen .game-canvas-container {
+            width: 100%;
+            height: auto;
+            max-width: 100%;
+            max-height: calc(100vh - 100px);
+            aspect-ratio: 1000/700;
+        }
+
+        /* Adjust canvas in fullscreen */
+        .game-container:fullscreen #gameCanvas {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .game-container:-webkit-full-screen #gameCanvas {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .game-container:-moz-full-screen #gameCanvas {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .game-container:-ms-fullscreen #gameCanvas {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        /* Adjust zoom controls in fullscreen */
+        .game-container:fullscreen .zoom-controls {
+            right: 20px;
+            top: 20px;
+        }
+
+        .game-container:-webkit-full-screen .zoom-controls {
+            right: 20px;
+            top: 20px;
+        }
+
+        .game-container:-moz-full-screen .zoom-controls {
+            right: 20px;
+            top: 20px;
+        }
+
+        .game-container:-ms-fullscreen .zoom-controls {
+            right: 20px;
+            top: 20px;
+        }
+
+        /* Instructions are visible by default (header only, content hidden) */
+        .instructions {
+            display: block;
+        }
+
+        /* Hide instructions in fullscreen */
+        .game-container:fullscreen .instructions {
+            display: none !important;
+        }
+
+        .game-container:-webkit-full-screen .instructions {
+            display: none !important;
+        }
+
+        .game-container:-moz-full-screen .instructions {
+            display: none !important;
+        }
+
+        .game-container:-ms-fullscreen .instructions {
+            display: none !important;
+        }
+
+        .game-area {
+            flex: 1;
+            min-width: 800px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Ensure instructions are visible within game area */
+        .game-area .instructions {
+            display: block;
+        }
+
+        .game-canvas-container {
+            position: relative;
+            border: 4px solid #2a5c3d;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+            background-color: #111;
+            width: 1000px;
+            height: 700px;
+            transform-origin: top left;
+            transition: transform 0.1s ease;
+        }
+
+        #gameCanvas {
+            display: block;
+            background-color: #0a1f14;
+        }
+        .ui-overlay {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: white;
+            font-size: 18px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            pointer-events: none;
+        }
+        .sidebar {
+            flex: 0 0 350px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .panel {
+            background: rgba(30, 60, 40, 0.8);
+            border: 2px solid #2a5c3d;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+        }
+        .panel h2 {
+            color: #00ff88;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #2a5c3d;
+            padding-bottom: 8px;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .stat {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .stat-name {
+            color: #a0ffc8;
+        }
+        .stat-value {
+            font-weight: bold;
+            color: #ffffff;
+        }
+        .inventory {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .inventory-item {
+            background: rgba(40, 80, 50, 0.6);
+            border: 1px solid #2a5c3d;
+            border-radius: 6px;
+            padding: 10px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        .inventory-item-count {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #00ff88;
+        }
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        button {
+            background: linear-gradient(to bottom, #2a5c3d, #1a3c28);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 12px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #00ff88;
+        }
+        button:hover {
+            background: linear-gradient(to bottom, #3a6c4d, #2a4c38);
+            transform: translateY(-2px);
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        .instructions {
+            font-size: 0.9rem;
+            color: #a0ffc8;
+            line-height: 1.5;
+            margin-top: 30px;
+            max-width: 800px;
+            text-align: left;
+        }
+        /* Remove panel padding for collapsible instructions */
+        .instructions.panel {
+            padding: 0;
+        }
+        .instructions-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 15px 20px;
+            background: transparent;
+            border-radius: 10px 10px 0 0;
+            margin-bottom: 0;
+            border: none;
+            border-bottom: 2px solid #2a5c3d;
+        }
+        .instructions-header:hover {
+            background: rgba(40, 80, 50, 0.5);
+        }
+        .instructions-header h2 {
+            margin: 0;
+            color: #00ff88;
+            font-size: 1.5rem;
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .instructions-toggle {
+            font-size: 1rem;
+            color: #00ff88;
+            transition: transform 0.3s ease;
+        }
+        .instructions-content {
+            display: none; /* Hidden by default */
+            padding: 20px;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        .instructions.expanded .instructions-content {
+            display: flex;
+        }
+        .instructions.expanded .instructions-toggle {
+            transform: rotate(180deg);
+        }
+        .instructions ul {
+            list-style-position: inside;
+            margin-top: 10px;
+        }
+        .instructions li {
+            margin-bottom: 8px;
+        }
+
+        /* Instruction blocks for collapsible sections */
+        .instruction-block {
+            flex: 1;
+            min-width: 200px;
+            background: rgba(40, 80, 50, 0.3);
+            border: 1px solid #2a5c3d;
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .instruction-block-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            padding: 12px 15px;
+            background: rgba(30, 60, 40, 0.5);
+            border-bottom: 1px solid #2a5c3d;
+        }
+
+        .instruction-block-header:hover {
+            background: rgba(40, 80, 50, 0.7);
+        }
+
+        .instruction-block-header h3 {
+            margin: 0;
+            color: #00ff88;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        .instruction-block-toggle {
+            font-size: 0.9rem;
+            color: #00ff88;
+            transition: transform 0.3s ease;
+        }
+
+        .instruction-block-content {
+            display: none;
+            padding: 15px;
+            flex: 1;
+            text-align: left;
+        }
+
+        .instruction-block.expanded .instruction-block-content {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .instruction-block.expanded .instruction-block-toggle {
+            transform: rotate(180deg);
+        }
+
+        .instruction-block-content ul {
+            list-style-position: inside;
+            margin: 0;
+            padding: 0;
+        }
+
+        .instruction-block-content li {
+            margin-bottom: 6px;
+            color: #a0ffc8;
+        }
+        .key {
+            display: inline-block;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #00ff88;
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-family: monospace;
+            margin: 0 2px;
+        }
+        .footer {
+            margin-top: 30px;
+            color: #6a9c7c;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        @media (max-width: 1200px) {
+            .game-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .game-area {
+                min-width: 100%;
+            }
+            .sidebar {
+                width: 100%;
+                max-width: 800px;
+            }
+        }
+
+        @media (max-width: 800px) {
+            .instructions-content {
+                flex-direction: column;
+            }
+            .instruction-block {
+                min-width: 100%;
+            }
+        }
+
+        /* Message animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+
+        /* Zoom controls */
+        .zoom-controls {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(30, 60, 40, 0.8);
+            border: 2px solid #2a5c3d;
+            border-radius: 8px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 101;
+            box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+
+        .zoom-controls button {
+            background: linear-gradient(to bottom, #2a5c3d, #1a3c28);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            width: 30px;
+            height: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #00ff88;
+            transition: all 0.2s;
+        }
+
+        .zoom-controls button:hover {
+            background: linear-gradient(to bottom, #3a6c4d, #2a4c38);
+            transform: translateY(-2px);
+            box-shadow: 0 0 8px rgba(0, 255, 136, 0.5);
+        }
+
+        .zoom-controls button:active {
+            transform: translateY(0);
+        }
+
+        #zoomResetBtn {
+            width: auto;
+            padding: 0 12px;
+            font-size: 14px;
+            margin-left: 5px;
+        }
+
+        #fullscreenBtn {
+            width: auto;
+            padding: 0 12px;
+            font-size: 14px;
+            margin-left: 5px;
+        }
+
+        #zoomLevel {
+            color: #a0ffc8;
+            font-size: 14px;
+            font-weight: bold;
+            min-width: 45px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>森林探索者</h1>
+        <div class="subtitle">探索广阔森林，驯服野兽，收集资源，努力生存！</div>
+    </div>
+
+    <div class="game-container">
+        <div class="game-area">
+            <div class="zoom-controls">
+                <button id="zoomOutBtn" title="缩小 (Ctrl+滚轮下)">-</button>
+                <span id="zoomLevel">100%</span>
+                <button id="zoomInBtn" title="放大 (Ctrl+滚轮上)">+</button>
+                <button id="zoomResetBtn" title="重置缩放">重置</button>
+                <button id="fullscreenBtn" title="全屏">全屏</button>
+            </div>
+            <div class="game-canvas-container">
+                <canvas id="gameCanvas" width="1000" height="700"></canvas>
+                <div class="ui-overlay" id="uiOverlay">
+                    <div>生命值: <span id="health">100</span> | 体力: <span id="energy">100</span></div>
+                    <div>位置: <span id="position">0, 0</span></div>
+                </div>
+                <div id="messageOverlay" style="position: absolute; bottom: 20px; left: 20px; max-width: 400px; pointer-events: none; white-space: pre-wrap; z-index: 100;"></div>
+            </div>
+
+            <div class="instructions panel">
+                <div class="instructions-header">
+                    <h2>玩法说明</h2>
+                    <span class="instructions-toggle">▼</span>
+                </div>
+                <div class="instructions-content">
+                    <div class="instruction-block">
+                        <div class="instruction-block-header">
+                            <h3>基本控制</h3>
+                            <span class="instruction-block-toggle">▼</span>
+                        </div>
+                        <div class="instruction-block-content">
+                            <ul>
+                                <li>移动控制：<span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span> 或方向键</li>
+                                <li>驯服野兽：<span class="key">T</span>键（仅狗，50%成功率）</li>
+                                <li>喂食伙伴：<span class="key">G</span>键（消耗生肉回复生命）</li>
+                                <li>制作装备：<span class="key">C</span>键（需要材料）</li>
+                                <li>烹饪食物：<span class="key">F</span>键（需靠近火堆）</li>
+                                <li>进食恢复：<span class="key">Q</span>键（消耗熟肉回复生命）</li>
+                                <li>休息恢复：<span class="key">R</span>键（需触碰休息点）</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="instruction-block">
+                        <div class="instruction-block-header">
+                            <h3>核心玩法</h3>
+                            <span class="instruction-block-toggle">▼</span>
+                        </div>
+                        <div class="instruction-block-content">
+                            <ul>
+                                <li>探索地图收集资源，击败野兽得材料</li>
+                                <li>生命值进食熟肉回复，或触碰休息点</li>
+                                <li>绿色攻击圈自动攻击，击败野兽自动拾取</li>
+                                <li>可驯服狗作为伙伴，喂肉培养升级回血</li>
+                                <li>狼进入视野1秒后攻击，4秒后停止追逐</li>
+                                <li>水域减速40%移动，开局3秒无敌保护</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="instruction-block">
+                        <div class="instruction-block-header">
+                            <h3>界面功能</h3>
+                            <span class="instruction-block-toggle">▼</span>
+                        </div>
+                        <div class="instruction-block-content">
+                            <ul>
+                                <li>画面缩放：<span class="key">+</span>/<span class="key">-</span>按钮或<span class="key">Ctrl+滚轮</span></li>
+                                <li>全屏模式：<span class="key">全屏</span>按钮切换显示</li>
+                                <li>属性背包消息，实时显示提示信息</li>
+                                <li>红色箭头指向火堆，蓝色指向休息点</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="panel">
+                <h2>玩家属性</h2>
+                <div class="stats-grid">
+                    <div class="stat">
+                        <span class="stat-name">等级</span>
+                        <span class="stat-value" id="level">1</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-name">经验</span>
+                        <span class="stat-value" id="exp">0/100</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-name">力量</span>
+                        <span class="stat-value" id="strength">10</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-name">防御</span>
+                        <span class="stat-value" id="defense">5</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-name">攻速</span>
+                        <span class="stat-value" id="attackSpeed">10</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-name">移速</span>
+                        <span class="stat-value" id="moveSpeed">10</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>背包</h2>
+                <div class="inventory" id="inventory">
+                    <!-- Filled by JavaScript -->
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>控制</h2>
+                <div class="controls">
+                    <button id="tameBtn">驯服 (T)</button>
+                    <button id="feedBtn">喂狗 (G)</button>
+                    <button id="craftBtn">制作 (C)</button>
+                    <button id="cookBtn">烹饪 (F)</button>
+                    <button id="eatBtn">进食 (Q)</button>
+                    <button id="restBtn">休息 (R)</button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h2>伙伴</h2>
+                <div id="companions">
+                    <p style="color: #a0ffc8;">暂无伙伴。驯服狗成为你的伙伴！</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>森林探索者 | 使用 HTML5 Canvas 和 JavaScript 创建</p>
+    </div>
+
+    <script>
+        // ====================
+        // GAME INITIALIZATION
+        // ====================
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const uiOverlay = document.getElementById('uiOverlay');
+
+        // Game settings
+        const TILE_SIZE = 32;
+        const MAP_WIDTH = 100;
+        const MAP_HEIGHT = 70;
+        const VIEW_RADIUS = 8; // in tiles
+        const PLAYER_SPEED = 5;
+
+        // Game state
+        let gameTime = 0;
+        let gameOver = false;
+        let beastsKilled = 0;
+
+        // Zoom state
+        let zoomLevel = 1.0;
+        const MIN_ZOOM = 0.5;
+        const MAX_ZOOM = 2.0;
+        const ZOOM_STEP = 0.1;
+        let player = {
+            x: MAP_WIDTH * TILE_SIZE / 2,
+            y: MAP_HEIGHT * TILE_SIZE / 2,
+            width: TILE_SIZE * 0.8,
+            height: TILE_SIZE * 0.8,
+            radius: TILE_SIZE * 0.4,
+            health: 70,
+            maxHealth: 70,
+            energy: 80,
+            maxEnergy: 80,
+            level: 1,
+            exp: 0,
+            expToNextLevel: 100,
+            strength: 8,
+            defense: 3,
+            attackSpeed: 8, // 影响攻击冷却时间
+            moveSpeed: 8, // 影响移动速度
+            attackCooldown: 0,
+            attackCooldownMax: 30, // 30 frames = 0.5 seconds at 60fps
+            invincibleTimer: 180, // 3 seconds of invincibility at start (60fps * 3)
+            inventory: {
+                meat: 0,
+                cookedMeat: 0,
+                firewood: 0,
+                material_weapon: 0,
+                material_armor: 0
+            },
+            companions: []
+        };
+
+        // Message system
+        let messageQueue = [];
+        let currentMessage = null;
+        let messageTimer = 0;
+
+        // Zoom functions
+        function updateZoom() {
+            // Apply zoom to canvas container
+            const container = document.querySelector('.game-canvas-container');
+            container.style.transform = `scale(${zoomLevel})`;
+            container.style.transformOrigin = 'top left';
+
+            // Update zoom level display
+            document.getElementById('zoomLevel').textContent = `${Math.round(zoomLevel * 100)}%`;
+
+            // Adjust UI overlay position scaling
+            const uiOverlay = document.getElementById('uiOverlay');
+            uiOverlay.style.transform = `scale(${1/zoomLevel})`;
+            uiOverlay.style.transformOrigin = 'top left';
+
+            // Adjust message overlay position scaling
+            const messageOverlay = document.getElementById('messageOverlay');
+            messageOverlay.style.transform = `scale(${1/zoomLevel})`;
+            messageOverlay.style.transformOrigin = 'bottom left';
+        }
+
+        function zoomIn() {
+            if (zoomLevel < MAX_ZOOM) {
+                zoomLevel = Math.min(MAX_ZOOM, zoomLevel + ZOOM_STEP);
+                updateZoom();
+            }
+        }
+
+        function zoomOut() {
+            if (zoomLevel > MIN_ZOOM) {
+                zoomLevel = Math.max(MIN_ZOOM, zoomLevel - ZOOM_STEP);
+                updateZoom();
+            }
+        }
+
+        function resetZoom() {
+            zoomLevel = 1.0;
+            updateZoom();
+        }
+
+        function handleWheelZoom(e) {
+            // Only zoom when Ctrl key is pressed
+            if (e.ctrlKey) {
+                e.preventDefault();
+                if (e.deltaY < 0) {
+                    zoomIn();
+                } else {
+                    zoomOut();
+                }
+            }
+        }
+
+        // Fullscreen functions
+        function toggleFullscreen() {
+            const container = document.querySelector('.game-container');
+
+            if (!document.fullscreenElement) {
+                // Enter fullscreen
+                if (container.requestFullscreen) {
+                    container.requestFullscreen();
+                } else if (container.webkitRequestFullscreen) { /* Safari */
+                    container.webkitRequestFullscreen();
+                } else if (container.msRequestFullscreen) { /* IE11 */
+                    container.msRequestFullscreen();
+                }
+            } else {
+                // Exit fullscreen
+                if (document.exitFullscreen) {
+                    document.exitFullscreen();
+                } else if (document.webkitExitFullscreen) { /* Safari */
+                    document.webkitExitFullscreen();
+                } else if (document.msExitFullscreen) { /* IE11 */
+                    document.msExitFullscreen();
+                }
+            }
+        }
+
+        // Update fullscreen button text based on state
+        function updateFullscreenButton() {
+            const fullscreenBtn = document.getElementById('fullscreenBtn');
+            if (fullscreenBtn) {
+                fullscreenBtn.textContent = document.fullscreenElement ? '退出全屏' : '全屏';
+            }
+        }
+
+        // Listen for fullscreen change events
+        document.addEventListener('fullscreenchange', updateFullscreenButton);
+        document.addEventListener('webkitfullscreenchange', updateFullscreenButton);
+        document.addEventListener('msfullscreenchange', updateFullscreenButton);
+
+        // Also support F11 key for fullscreen (standard browser behavior)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'F11') {
+                e.preventDefault();
+                toggleFullscreen();
+            }
+        });
+
+        function showMessage(text, duration = 180) { // 3 seconds at 60fps
+            messageQueue.push({text: text, duration: duration});
+        }
+
+        function updateMessageSystem() {
+            if (currentMessage && messageTimer > 0) {
+                messageTimer--;
+                if (messageTimer <= 0) {
+                    // Remove current message
+                    const messageOverlay = document.getElementById('messageOverlay');
+                    messageOverlay.innerHTML = '';
+                    currentMessage = null;
+                }
+            }
+
+            // Show next message if available
+            if (!currentMessage && messageQueue.length > 0) {
+                currentMessage = messageQueue.shift();
+                messageTimer = currentMessage.duration;
+
+                const messageOverlay = document.getElementById('messageOverlay');
+                // Convert newlines to <br> tags and escape HTML
+                const escapedText = currentMessage.text.replace(/[&<>"'`]/g, char =>
+                    ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;','`':'&#96;'})[char]
+                ).replace(/\n/g, '<br>');
+                messageOverlay.innerHTML = `<div style="
+                    background: rgba(30, 60, 40, 0.9);
+                    color: #a0ffc8;
+                    border: 1px solid #2a5c3d;
+                    border-radius: 6px;
+                    padding: 10px 15px;
+                    margin-bottom: 8px;
+                    font-size: 14px;
+                    font-family: 'Microsoft YaHei', Arial;
+                    box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+                    animation: fadeIn 0.3s ease-out;
+                    max-width: 400px;
+                    word-wrap: break-word;
+                    white-space: normal;
+                ">${escapedText}</div>`;
+            }
+        }
+
+        // Map data
+        let exploredMap = []; // 2D array of booleans
+        let mapTiles = []; // 2D array of tile types
+        let items = []; // berries, materials, firewood
+        let beasts = []; // animals
+        let fires = []; // campfires
+        let restPoints = []; // 休息点位
+
+        // Input state
+        const keys = {};
+
+        // ====================
+        // MAP GENERATION
+        // ====================
+        // Generate a winding river
+        function generateRiver() {
+            // River width (1-3 tiles)
+            const riverWidth = 1 + Math.floor(Math.random() * 3);
+
+            // Determine river direction: 0=horizontal (left to right), 1=vertical (top to bottom)
+            const direction = Math.floor(Math.random() * 2);
+
+            let startX, startY;
+            let currentX, currentY;
+
+            if (direction === 0) {
+                // Horizontal river - start from left side
+                startX = 0;
+                startY = 5 + Math.floor(Math.random() * (MAP_HEIGHT - 10));
+                currentX = startX;
+                currentY = startY;
+
+                // Generate river path
+                while (currentX < MAP_WIDTH) {
+                    // Set water tiles with width
+                    for (let dy = -Math.floor(riverWidth/2); dy <= Math.floor(riverWidth/2); dy++) {
+                        const y = currentY + dy;
+                        if (y >= 0 && y < MAP_HEIGHT) {
+                            // Set current tile as water
+                            mapTiles[y][currentX] = 2; // water
+
+                            // Also set adjacent tiles to create smoother banks
+                            if (dy === Math.floor(riverWidth/2) && y + 1 < MAP_HEIGHT && Math.random() < 0.3) {
+                                mapTiles[y + 1][currentX] = 2; // water
+                            }
+                            if (dy === -Math.floor(riverWidth/2) && y - 1 >= 0 && Math.random() < 0.3) {
+                                mapTiles[y - 1][currentX] = 2; // water
+                            }
+                        }
+                    }
+
+                    // Move forward
+                    currentX++;
+
+                    // Random vertical movement (winding)
+                    if (Math.random() < 0.3) {
+                        // Change vertical direction
+                        const verticalChange = Math.floor(Math.random() * 3) - 1; // -1, 0, or 1
+                        currentY += verticalChange;
+
+                        // Keep within bounds
+                        currentY = Math.max(5, Math.min(MAP_HEIGHT - 5, currentY));
+                    }
+                }
+            } else {
+                // Vertical river - start from top side
+                startX = 5 + Math.floor(Math.random() * (MAP_WIDTH - 10));
+                startY = 0;
+                currentX = startX;
+                currentY = startY;
+
+                // Generate river path
+                while (currentY < MAP_HEIGHT) {
+                    // Set water tiles with width
+                    for (let dx = -Math.floor(riverWidth/2); dx <= Math.floor(riverWidth/2); dx++) {
+                        const x = currentX + dx;
+                        if (x >= 0 && x < MAP_WIDTH) {
+                            // Set current tile as water
+                            mapTiles[currentY][x] = 2; // water
+
+                            // Also set adjacent tiles to create smoother banks
+                            if (dx === Math.floor(riverWidth/2) && x + 1 < MAP_WIDTH && Math.random() < 0.3) {
+                                mapTiles[currentY][x + 1] = 2; // water
+                            }
+                            if (dx === -Math.floor(riverWidth/2) && x - 1 >= 0 && Math.random() < 0.3) {
+                                mapTiles[currentY][x - 1] = 2; // water
+                            }
+                        }
+                    }
+
+                    // Move forward
+                    currentY++;
+
+                    // Random horizontal movement (winding)
+                    if (Math.random() < 0.3) {
+                        // Change horizontal direction
+                        const horizontalChange = Math.floor(Math.random() * 3) - 1; // -1, 0, or 1
+                        currentX += horizontalChange;
+
+                        // Keep within bounds
+                        currentX = Math.max(5, Math.min(MAP_WIDTH - 5, currentX));
+                    }
+                }
+            }
+        }
+
+        function generateMap() {
+            // Initialize arrays
+            exploredMap = [];
+            mapTiles = [];
+
+            // Calculate center area for player spawn
+            const centerX = Math.floor(MAP_WIDTH / 2);
+            const centerY = Math.floor(MAP_HEIGHT / 2);
+
+            // Initialize all tiles as grass
+            for (let y = 0; y < MAP_HEIGHT; y++) {
+                exploredMap[y] = [];
+                mapTiles[y] = [];
+                for (let x = 0; x < MAP_WIDTH; x++) {
+                    exploredMap[y][x] = false;
+                    mapTiles[y][x] = 0; // grass
+                }
+            }
+
+            // Generate 2-3 rivers
+            const numRivers = 2 + Math.floor(Math.random() * 2); // 2-3 rivers
+            for (let i = 0; i < numRivers; i++) {
+                generateRiver();
+            }
+
+            // Ensure player spawn area is clear of water
+            for (let y = centerY - 2; y <= centerY + 2; y++) {
+                for (let x = centerX - 2; x <= centerX + 2; x++) {
+                    if (x >= 0 && x < MAP_WIDTH && y >= 0 && y < MAP_HEIGHT) {
+                        mapTiles[y][x] = 0; // grass
+                    }
+                }
+            }
+
+            // Generate forest
+            for (let y = 0; y < MAP_HEIGHT; y++) {
+                for (let x = 0; x < MAP_WIDTH; x++) {
+                    // Skip player spawn area
+                    if (x >= centerX - 1 && x <= centerX + 1 && y >= centerY - 1 && y <= centerY + 1) {
+                        continue;
+                    }
+
+                    // Skip water tiles
+                    if (mapTiles[y][x] === 2) continue;
+
+                    // Generate forest with 25% chance
+                    if (Math.random() < 0.25) {
+                        mapTiles[y][x] = 1; // forest
+                    }
+                }
+            }
+
+            // Place player in a clear area
+            player.x = Math.floor(MAP_WIDTH / 2) * TILE_SIZE + TILE_SIZE / 2;
+            player.y = Math.floor(MAP_HEIGHT / 2) * TILE_SIZE + TILE_SIZE / 2;
+
+            // Generate items
+            items = [];
+            for (let i = 0; i < 150; i++) {
+                let x = Math.floor(Math.random() * MAP_WIDTH);
+                let y = Math.floor(Math.random() * MAP_HEIGHT);
+                if (mapTiles[y][x] === 0) { // Only on grass
+                    let type = Math.floor(Math.random() * 6);
+                    items.push({
+                        x: x * TILE_SIZE + TILE_SIZE / 2,
+                        y: y * TILE_SIZE + TILE_SIZE / 2,
+                        type: type, // 0=exp berry, 1=strength berry, 2=经验浆果（原敏捷）, 3=经验浆果（原幸运）, 4=weapon material, 5=armor material
+                        collected: false
+                    });
+                }
+            }
+
+            // Generate beasts
+            beasts = [];
+            const beastTypes = ['rabbit', 'eagle', 'dog', 'wolf', 'lion', 'snake', 'horse'];
+            // Weights for each beast type: rabbit, eagle, dog, wolf, lion, snake, horse
+            const beastWeights = [20, 15, 8, 5, 3, 12, 20]; // Total: 83
+            for (let i = 0; i < 80; i++) {
+                let x = Math.floor(Math.random() * MAP_WIDTH);
+                let y = Math.floor(Math.random() * MAP_HEIGHT);
+                if (mapTiles[y][x] === 0) {
+                    // Weighted random selection
+                    let rand = Math.floor(Math.random() * 83); // 0-82
+                    let typeIndex = 0;
+                    let weightSum = 0;
+                    for (let j = 0; j < beastWeights.length; j++) {
+                        weightSum += beastWeights[j];
+                        if (rand < weightSum) {
+                            typeIndex = j;
+                            break;
+                        }
+                    }
+                    let type = beastTypes[typeIndex];
+
+                    // 检查是否是狼且在玩家初始视野范围内
+                    if (type === 'wolf') {
+                        // 计算与玩家初始位置的距离（瓦片数）
+                        const dx = x - centerX;
+                        const dy = y - centerY;
+                        const distanceSquared = dx * dx + dy * dy;
+                        const viewRadiusSquared = VIEW_RADIUS * VIEW_RADIUS;
+
+                        // 如果狼在玩家初始视野范围内，跳过生成这只狼
+                        if (distanceSquared <= viewRadiusSquared) {
+                            continue; // 跳过这次生成，尝试下一个位置
+                        }
+                    }
+
+                    beasts.push({
+                        x: x * TILE_SIZE + TILE_SIZE / 2,
+                        y: y * TILE_SIZE + TILE_SIZE / 2,
+                        type: type,
+                        health: getBeastHealth(type),
+                        maxHealth: getBeastHealth(type),
+                        attack: getBeastAttack(type),
+                        tameProgress: 0,
+                        tamed: false,
+                        hostile: type === 'wolf', // wolves are hostile
+                        speed: getBeastSpeed(type),
+                        radius: getBeastRadius(type),
+                        direction: Math.random() * Math.PI * 2,
+                        level: 1,
+                        exp: 0,
+                        expToNextLevel: 50,
+                        hunger: 100, // 饥饿值，0-100，越低越饥饿
+                        meatEaten: 0, // 已吃玩家肉块数，最多3块
+                        inViewTimer: 0, // 在玩家视野中的计时器（帧数）
+                        lastAttackedTimer: 0, // 被玩家攻击后的计时器（帧数），5秒后停止追赶
+                        chaseTimer: 0 // 狼追逐玩家的计时器（帧数），4秒后停止追逐
+                    });
+                }
+            }
+
+            // Generate firewood
+            for (let i = 0; i < 40; i++) {
+                let x = Math.floor(Math.random() * MAP_WIDTH);
+                let y = Math.floor(Math.random() * MAP_HEIGHT);
+                if (mapTiles[y][x] === 0) {
+                    items.push({
+                        x: x * TILE_SIZE + TILE_SIZE / 2,
+                        y: y * TILE_SIZE + TILE_SIZE / 2,
+                        type: 6, // firewood
+                        collected: false
+                    });
+                }
+            }
+
+            // Generate 1 permanent campfire at fixed location
+            fires = [];
+            const campfirePosition = {x: Math.floor(MAP_WIDTH * 0.5), y: Math.floor(MAP_HEIGHT * 0.6)};
+
+            // Ensure position is on grass
+            let x = campfirePosition.x;
+            let y = campfirePosition.y;
+
+            // Adjust if on water or out of bounds
+            if (x < 0) x = 0;
+            if (x >= MAP_WIDTH) x = MAP_WIDTH - 1;
+            if (y < 0) y = 0;
+            if (y >= MAP_HEIGHT) y = MAP_HEIGHT - 1;
+
+            // Find nearest grass tile if current is water or forest
+            if (mapTiles[y][x] !== 0) {
+                // Search in expanding radius for grass
+                let found = false;
+                for (let radius = 1; radius <= 5 && !found; radius++) {
+                    for (let dy = -radius; dy <= radius && !found; dy++) {
+                        for (let dx = -radius; dx <= radius && !found; dx++) {
+                            const nx = x + dx;
+                            const ny = y + dy;
+                            if (nx >= 0 && nx < MAP_WIDTH && ny >= 0 && ny < MAP_HEIGHT) {
+                                if (mapTiles[ny][nx] === 0) { // grass
+                                    x = nx;
+                                    y = ny;
+                                    found = true;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            fires.push({
+                x: x * TILE_SIZE + TILE_SIZE / 2,
+                y: y * TILE_SIZE + TILE_SIZE / 2,
+                duration: -1, // -1 means permanent fire
+                permanent: true
+            });
+
+            // Generate 1-2 rest points
+            restPoints = [];
+            const numRestPoints = 1 + Math.floor(Math.random() * 2); // 1-2 rest points
+            for (let i = 0; i < numRestPoints; i++) {
+                let restX, restY;
+                let attempts = 0;
+                do {
+                    // Random position, not too close to player spawn (center) or fire
+                    restX = Math.floor(Math.random() * MAP_WIDTH);
+                    restY = Math.floor(Math.random() * MAP_HEIGHT);
+                    attempts++;
+                    if (attempts > 100) break; // Prevent infinite loop
+                } while (mapTiles[restY][restX] !== 0 || // Not grass
+                         (Math.abs(restX - centerX) < 10 && Math.abs(restY - centerY) < 10) || // Too close to spawn
+                         (Math.abs(restX - x) < 8 && Math.abs(restY - y) < 8)); // Too close to fire
+
+                if (attempts <= 100) {
+                    restPoints.push({
+                        x: restX * TILE_SIZE + TILE_SIZE / 2,
+                        y: restY * TILE_SIZE + TILE_SIZE / 2,
+                        used: false // Whether player has used this rest point
+                    });
+                }
+            }
+        }
+
+        function getBeastHealth(type) {
+            switch(type) {
+                case 'rabbit': return 15;
+                case 'eagle': return 25;
+                case 'dog': return 45;
+                case 'wolf': return 65;
+                case 'lion': return 90;
+                case 'snake': return 20;
+                case 'horse': return 75;
+                default: return 45;
+            }
+        }
+
+        function getBeastAttack(type) {
+            switch(type) {
+                case 'rabbit': return 3;
+                case 'eagle': return 8;
+                case 'dog': return 12;
+                case 'wolf': return 22;
+                case 'lion': return 35;
+                case 'snake': return 25;
+                case 'horse': return 15;
+                default: return 10;
+            }
+        }
+
+        function getBeastSpeed(type) {
+            switch(type) {
+                case 'rabbit': return 2.0;
+                case 'eagle': return 2.8;
+                case 'dog': return 2.2;
+                case 'wolf': return 2.4;
+                case 'lion': return 2.1;
+                case 'snake': return 0.7;
+                case 'horse': return 3.5;
+                default: return 1.0;
+            }
+        }
+
+        // 获取野兽的半径（圆形碰撞）
+        function getBeastRadius(type) {
+            switch(type) {
+                case 'rabbit': return TILE_SIZE * 0.3; // 小动物
+                case 'eagle': return TILE_SIZE * 0.35; // 中等
+                case 'dog': return TILE_SIZE * 0.4; // 与玩家相同
+                case 'wolf': return TILE_SIZE * 0.45; // 稍大
+                case 'lion': return TILE_SIZE * 0.5; // 大型动物
+                case 'snake': return TILE_SIZE * 0.25; // 细长
+                case 'horse': return TILE_SIZE * 0.5; // 大型
+                default: return TILE_SIZE * 0.4;
+            }
+        }
+
+        // 获取野兽的捕食目标类型
+        function getPreyTypes(predatorType) {
+            switch(predatorType) {
+                case 'lion': return ['wolf', 'dog', 'rabbit', 'snake']; // 狮子捕食狼、狗、兔子、蛇
+                case 'wolf': return ['dog', 'rabbit', 'snake']; // 狼捕食狗、兔子、蛇
+                case 'eagle': return ['rabbit', 'snake']; // 老鹰捕食兔子、蛇
+                case 'dog': return ['rabbit']; // 狗捕食兔子
+                case 'snake': return ['rabbit']; // 蛇捕食兔子
+                default: return []; // 兔子、马是食草动物，不捕食其他野兽
+            }
+        }
+
+        // 判断野兽是否能吃浆果
+        function canEatBerry(beastType) {
+            // 食草动物和杂食动物可以吃浆果
+            return ['rabbit', 'horse', 'dog'].includes(beastType);
+        }
+
+        // 判断野兽是否是食肉动物
+        function isCarnivore(beastType) {
+            return ['lion', 'wolf', 'eagle', 'snake', 'dog'].includes(beastType);
+        }
+
+        // 根据等级计算野兽属性加成
+        function getBeastLevelMultiplier(level) {
+            return 1 + (level - 1) * 0.2; // 每级增加20%属性
+        }
+
+        // ====================
+        // RENDERING
+        // ====================
+        function drawMap() {
+            // Clear canvas to black
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Calculate camera offset to keep player centered with boundary limits
+            let cameraX = canvas.width / 2 - player.x;
+            let cameraY = canvas.height / 2 - player.y;
+
+            // Limit camera to map boundaries
+            const maxCameraX = 0;
+            const minCameraX = canvas.width - MAP_WIDTH * TILE_SIZE;
+            const maxCameraY = 0;
+            const minCameraY = canvas.height - MAP_HEIGHT * TILE_SIZE;
+
+            cameraX = Math.max(minCameraX, Math.min(maxCameraX, cameraX));
+            cameraY = Math.max(minCameraY, Math.min(maxCameraY, cameraY));
+
+            // Set up coordinate system with camera offset
+            ctx.save();
+            ctx.translate(cameraX, cameraY);
+
+            // Set up vision circle clip (centered on player's world position)
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(player.x, player.y, VIEW_RADIUS * TILE_SIZE, 0, Math.PI * 2);
+            ctx.clip();
+
+            // Calculate tile range within view
+            const playerTileX = Math.floor(player.x / TILE_SIZE);
+            const playerTileY = Math.floor(player.y / TILE_SIZE);
+
+            const startX = Math.max(0, playerTileX - VIEW_RADIUS);
+            const endX = Math.min(MAP_WIDTH - 1, playerTileX + VIEW_RADIUS);
+            const startY = Math.max(0, playerTileY - VIEW_RADIUS);
+            const endY = Math.min(MAP_HEIGHT - 1, playerTileY + VIEW_RADIUS);
+
+            // Draw explored tiles within view
+            for (let y = startY; y <= endY; y++) {
+                for (let x = startX; x <= endX; x++) {
+                    if (exploredMap[y][x]) {
+                        drawTile(x, y, mapTiles[y][x]);
+                    } else {
+                        // Unexplored tiles within view - very dark
+                        ctx.fillStyle = '#1a1a1a';
+                        ctx.fillRect(x * TILE_SIZE, y * TILE_SIZE, TILE_SIZE, TILE_SIZE);
+                    }
+                }
+            }
+
+            // Draw items within view
+            for (let item of items) {
+                if (!item.collected && isInView(item.x, item.y)) {
+                    drawItem(item);
+                }
+            }
+
+            // Draw beasts within view
+            for (let beast of beasts) {
+                if (beast.health > 0 && isInView(beast.x, beast.y)) {
+                    drawBeast(beast);
+                }
+            }
+
+            // Draw fires within view
+            for (let fire of fires) {
+                drawFire(fire);
+            }
+
+            // Draw rest points within view
+            for (let restPoint of restPoints) {
+                if (isInView(restPoint.x, restPoint.y)) {
+                    drawRestPoint(restPoint);
+                }
+            }
+
+            // Draw player (centered at world coordinates, camera will adjust)
+            drawPlayer();
+
+            ctx.restore(); // Restore from clip
+
+            // Draw vision circle border
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.6)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(player.x, player.y, VIEW_RADIUS * TILE_SIZE, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.restore(); // Restore from translate
+        }
+
+        function drawTile(x, y, type) {
+            const tileX = x * TILE_SIZE;
+            const tileY = y * TILE_SIZE;
+
+            switch(type) {
+                case 0: // grass
+                    ctx.fillStyle = '#3a8c5d';
+                    break;
+                case 1: // forest
+                    ctx.fillStyle = '#2a674a';
+                    break;
+                case 2: // water
+                    ctx.fillStyle = '#2a7c9d';
+                    break;
+                default: // fallback (should not happen)
+                    ctx.fillStyle = '#777777';
+                    break;
+            }
+            ctx.fillRect(tileX, tileY, TILE_SIZE, TILE_SIZE);
+
+            // Add some texture
+            if (type === 0) {
+                ctx.fillStyle = '#4a9c6d';
+                for (let i = 0; i < 3; i++) {
+                    let px = tileX + Math.random() * TILE_SIZE;
+                    let py = tileY + Math.random() * TILE_SIZE;
+                    ctx.fillRect(px, py, 2, 2);
+                }
+            } else if (type === 1) {
+                // Draw tree trunk
+                ctx.fillStyle = '#8B4513';
+                ctx.fillRect(tileX + TILE_SIZE/4, tileY + TILE_SIZE/2, TILE_SIZE/2, TILE_SIZE/2);
+                // Draw tree top
+                ctx.fillStyle = '#2a9a5a';
+                ctx.beginPath();
+                ctx.arc(tileX + TILE_SIZE/2, tileY + TILE_SIZE/3, TILE_SIZE/2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        // 计算玩家半径（基于属性）
+        function calculatePlayerRadius() {
+            const baseRadius = TILE_SIZE * 0.4; // 基础半径
+            const strengthBonus = player.strength * 0.01; // 每点力量增加1%
+            const defenseBonus = player.defense * 0.015; // 每点防御增加1.5%
+            const levelBonus = player.level * 0.05; // 每级增加5%
+            const attackSpeedBonus = player.attackSpeed * 0.005; // 攻速加成
+            const moveSpeedBonus = player.moveSpeed * 0.005; // 移速加成
+
+            let radius = baseRadius +
+                        strengthBonus * TILE_SIZE +
+                        defenseBonus * TILE_SIZE +
+                        levelBonus * TILE_SIZE +
+                        attackSpeedBonus * TILE_SIZE +
+                        moveSpeedBonus * TILE_SIZE;
+
+            // 限制半径范围
+            const minRadius = TILE_SIZE * 0.35;
+            const maxRadius = TILE_SIZE * 0.8;
+            return Math.max(minRadius, Math.min(maxRadius, radius));
+        }
+
+        function drawPlayer() {
+            // Draw attack range circle
+            const attackRange = TILE_SIZE * 2;
+            ctx.fillStyle = 'rgba(0, 255, 0, 0.15)';
+            ctx.beginPath();
+            ctx.arc(player.x, player.y, attackRange, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Draw attack range border
+            ctx.strokeStyle = 'rgba(100, 255, 100, 0.5)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(player.x, player.y, attackRange, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Player body (circle)
+            ctx.save(); // Save current context state
+            if (player.invincibleTimer > 0) {
+                // Blinking effect during invincibility (every 5 frames)
+                if (Math.floor(player.invincibleTimer / 5) % 2 === 0) {
+                    ctx.globalAlpha = 0.5; // Semi-transparent when blinking
+                }
+            }
+            ctx.fillStyle = '#6abc8d';
+            ctx.beginPath();
+            ctx.arc(player.x, player.y, player.radius, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore(); // Restore context state (including globalAlpha)
+
+            // Player face/direction indicator
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(player.x, player.y, player.radius * 0.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Draw fire direction arrow if there is a fire
+            if (fires.length > 0) {
+                const fire = fires[0]; // Only one fire in the game
+                const dx = fire.x - player.x;
+                const dy = fire.y - player.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+
+                // Only show arrow if fire is not too close (optional)
+                if (distance > TILE_SIZE * 2) {
+                    const angle = Math.atan2(dy, dx);
+                    const arrowSize = player.radius * 0.8;
+                    const arrowY = player.y + player.radius + arrowSize * 0.5;
+
+                    ctx.save();
+                    ctx.translate(player.x, arrowY);
+                    ctx.rotate(angle);
+
+                    // Draw red arrow
+                    ctx.fillStyle = '#ff0000';
+                    ctx.beginPath();
+                    ctx.moveTo(arrowSize * 0.5, 0); // Tip of arrow
+                    ctx.lineTo(-arrowSize * 0.3, -arrowSize * 0.4); // Left wing
+                    ctx.lineTo(-arrowSize * 0.3, -arrowSize * 0.15); // Left inner
+                    ctx.lineTo(-arrowSize * 0.5, -arrowSize * 0.15); // Left base
+                    ctx.lineTo(-arrowSize * 0.5, arrowSize * 0.15); // Right base
+                    ctx.lineTo(-arrowSize * 0.3, arrowSize * 0.15); // Right inner
+                    ctx.lineTo(-arrowSize * 0.3, arrowSize * 0.4); // Right wing
+                    ctx.closePath();
+                    ctx.fill();
+
+                    ctx.restore();
+                }
+            }
+
+            // Draw rest point direction arrow if there is an unused rest point
+            let nearestRestPoint = null;
+            let minDistance = Infinity;
+            for (let restPoint of restPoints) {
+                if (!restPoint.used) {
+                    const dx = restPoint.x - player.x;
+                    const dy = restPoint.y - player.y;
+                    const distance = Math.sqrt(dx * dx + dy * dy);
+                    if (distance < minDistance) {
+                        minDistance = distance;
+                        nearestRestPoint = restPoint;
+                    }
+                }
+            }
+
+            if (nearestRestPoint && minDistance > TILE_SIZE * 2) {
+                const dx = nearestRestPoint.x - player.x;
+                const dy = nearestRestPoint.y - player.y;
+                const angle = Math.atan2(dy, dx);
+                const arrowSize = player.radius * 0.8;
+                const arrowY = player.y - player.radius - arrowSize * 0.5; // Draw above player
+
+                ctx.save();
+                ctx.translate(player.x, arrowY);
+                ctx.rotate(angle);
+
+                // Draw blue arrow
+                ctx.fillStyle = '#0000ff';
+                ctx.beginPath();
+                ctx.moveTo(arrowSize * 0.5, 0); // Tip of arrow
+                ctx.lineTo(-arrowSize * 0.3, -arrowSize * 0.4); // Left wing
+                ctx.lineTo(-arrowSize * 0.3, -arrowSize * 0.15); // Left inner
+                ctx.lineTo(-arrowSize * 0.5, -arrowSize * 0.15); // Left base
+                ctx.lineTo(-arrowSize * 0.5, arrowSize * 0.15); // Right base
+                ctx.lineTo(-arrowSize * 0.3, arrowSize * 0.15); // Right inner
+                ctx.lineTo(-arrowSize * 0.3, arrowSize * 0.4); // Right wing
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            // Health bar
+            const barWidth = player.width;
+            const barHeight = 5;
+            const barX = player.x - barWidth/2;
+            const barY = player.y - player.radius - 10;
+
+            ctx.fillStyle = '#444444';
+            ctx.fillRect(barX, barY, barWidth, barHeight);
+            ctx.fillStyle = '#ff4444';
+            ctx.fillRect(barX, barY, barWidth * (player.health / player.maxHealth), barHeight);
+        }
+
+        function drawItem(item) {
+            const colors = ['#ff00ff', '#ff4444', '#44ff44', '#4444ff', '#ffaa00', '#aaaaaa', '#8B4513'];
+            const labels = ['经验', '力量', '经验', '经验', '武器', '防具', '木柴'];
+
+            ctx.fillStyle = colors[item.type];
+            ctx.beginPath();
+            ctx.arc(item.x, item.y, TILE_SIZE/4, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = 'white';
+            ctx.font = '10px "Microsoft YaHei", Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(labels[item.type], item.x, item.y);
+        }
+
+        // 计算野兽半径（基于属性和等级）
+        function calculateBeastRadius(beast) {
+            const baseRadius = getBeastRadius(beast.type);
+            const levelMultiplier = getBeastLevelMultiplier(beast.level);
+            const attackBonus = beast.attack * 0.005; // 攻击力加成
+            const healthBonus = beast.maxHealth * 0.001; // 生命值加成
+            const levelBonus = (beast.level - 1) * 0.1; // 等级加成（从1级开始）
+
+            let radius = baseRadius * levelMultiplier +
+                        attackBonus * TILE_SIZE +
+                        healthBonus * TILE_SIZE +
+                        levelBonus * TILE_SIZE;
+
+            // 限制半径范围（避免过大或过小）
+            const typeBasedMin = baseRadius * 0.7;
+            const typeBasedMax = baseRadius * 2.0;
+            const globalMin = TILE_SIZE * 0.2;
+            const globalMax = TILE_SIZE * 0.7;
+
+            const minRadius = Math.max(typeBasedMin, globalMin);
+            const maxRadius = Math.min(typeBasedMax, globalMax);
+
+            return Math.max(minRadius, Math.min(maxRadius, radius));
+        }
+
+        function drawBeast(beast) {
+            // 更新野兽半径（基于当前属性）
+            beast.radius = calculateBeastRadius(beast);
+
+            const colors = {
+                rabbit: '#cccccc',
+                eagle: '#888888',
+                dog: '#8B4513',
+                wolf: '#666666',
+                lion: '#ffaa00',
+                snake: '#00aa00',
+                horse: '#aa8866'
+            };
+
+            const beastChineseNames = {
+                rabbit: '兔子',
+                eagle: '老鹰',
+                dog: '狗',
+                wolf: '狼',
+                lion: '狮子',
+                snake: '蛇',
+                horse: '马'
+            };
+
+            // Draw attack range for hostile beasts
+            if (beast.hostile) {
+                const attackRange = TILE_SIZE;
+                ctx.fillStyle = 'rgba(255, 0, 0, 0.15)';
+                ctx.beginPath();
+                ctx.arc(beast.x, beast.y, attackRange, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = 'rgba(255, 100, 100, 0.5)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.arc(beast.x, beast.y, attackRange, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+
+            ctx.fillStyle = colors[beast.type] || '#ffffff';
+            ctx.beginPath();
+            ctx.arc(beast.x, beast.y, beast.radius, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Health bar
+            const barWidth = beast.radius * 2;
+            const barHeight = 4;
+            const barX = beast.x - barWidth/2;
+            const barY = beast.y - beast.radius - 8;
+
+            ctx.fillStyle = '#444444';
+            ctx.fillRect(barX, barY, barWidth, barHeight);
+            ctx.fillStyle = beast.hostile ? '#ff4444' : '#44aa44';
+            ctx.fillRect(barX, barY, barWidth * (beast.health / beast.maxHealth), barHeight);
+
+            // Label
+            ctx.fillStyle = 'white';
+            ctx.font = '10px "Microsoft YaHei", Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(beastChineseNames[beast.type] || beast.type, beast.x, beast.y + TILE_SIZE/2 + 10);
+        }
+
+        function drawFire(fire) {
+            ctx.fillStyle = '#ff6600';
+            ctx.beginPath();
+            ctx.arc(fire.x, fire.y, TILE_SIZE/3, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Flame effect
+            ctx.fillStyle = '#ffff00';
+            ctx.beginPath();
+            ctx.arc(fire.x, fire.y, TILE_SIZE/6, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function drawRestPoint(restPoint) {
+            if (restPoint.used) {
+                // Draw as used (darker color)
+                ctx.fillStyle = '#2a8c5a';
+                ctx.strokeStyle = '#1a5c3a';
+            } else {
+                // Draw as available (bright green)
+                ctx.fillStyle = '#00ff88';
+                ctx.strokeStyle = '#00aa55';
+            }
+            ctx.beginPath();
+            ctx.arc(restPoint.x, restPoint.y, TILE_SIZE/3, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Add a cross symbol inside
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(restPoint.x - TILE_SIZE/6, restPoint.y);
+            ctx.lineTo(restPoint.x + TILE_SIZE/6, restPoint.y);
+            ctx.moveTo(restPoint.x, restPoint.y - TILE_SIZE/6);
+            ctx.lineTo(restPoint.x, restPoint.y + TILE_SIZE/6);
+            ctx.stroke();
+        }
+
+        function isInView(x, y) {
+            const dx = x - player.x;
+            const dy = y - player.y;
+            const distance = Math.sqrt(dx*dx + dy*dy);
+            return distance <= VIEW_RADIUS * TILE_SIZE;
+        }
+
+        // 检查地图坐标是否可通行
+        function isTilePassable(tileX, tileY) {
+            // 检查地图边界
+            if (tileX < 0 || tileX >= MAP_WIDTH || tileY < 0 || tileY >= MAP_HEIGHT) {
+                return false;
+            }
+            // 所有地形都可通行（草地、森林、水）
+            return true;
+        }
+
+        // 获取指定坐标的地形类型
+        function getTerrainAt(worldX, worldY) {
+            const tileX = Math.floor(worldX / TILE_SIZE);
+            const tileY = Math.floor(worldY / TILE_SIZE);
+            // 检查边界
+            if (tileX < 0 || tileX >= MAP_WIDTH || tileY < 0 || tileY >= MAP_HEIGHT) {
+                return 0; // 默认草地
+            }
+            return mapTiles[tileY][tileX];
+        }
+
+        // 获取地形速度乘数
+        function getTerrainSpeedMultiplier(worldX, worldY) {
+            const terrain = getTerrainAt(worldX, worldY);
+            switch(terrain) {
+                case 2: // water
+                    return 0.6; // 速度减少40%
+                default: // grass (0), forest (1)
+                    return 1.0; // 正常速度
+            }
+        }
+
+        // 通用圆形碰撞检测
+        function checkCircleCollision(centerX, centerY, radius) {
+            // 计算圆形覆盖的网格范围
+            const leftTile = Math.floor((centerX - radius) / TILE_SIZE);
+            const rightTile = Math.floor((centerX + radius) / TILE_SIZE);
+            const topTile = Math.floor((centerY - radius) / TILE_SIZE);
+            const bottomTile = Math.floor((centerY + radius) / TILE_SIZE);
+
+            // 检查范围内的每个格子
+            for (let tileY = topTile; tileY <= bottomTile; tileY++) {
+                for (let tileX = leftTile; tileX <= rightTile; tileX++) {
+                    // 检查格子是否不可通行
+                    if (!isTilePassable(tileX, tileY)) {
+                        // 计算格子中心坐标
+                        const tileCenterX = tileX * TILE_SIZE + TILE_SIZE / 2;
+                        const tileCenterY = tileY * TILE_SIZE + TILE_SIZE / 2;
+
+                        // 计算玩家到格子中心的距离
+                        const dx = centerX - tileCenterX;
+                        const dy = centerY - tileCenterY;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+
+                        // 如果距离小于半径+半个格子大小，则发生碰撞
+                        if (distance < radius + TILE_SIZE / 2) {
+                            return true; // 有碰撞
+                        }
+                    }
+                }
+            }
+
+            return false; // 无碰撞
+        }
+
+        // 检查世界坐标是否可通行（考虑玩家大小 - 圆形碰撞）
+        function canMoveTo(worldX, worldY) {
+            return !checkCircleCollision(worldX, worldY, player.radius);
+        }
+
+
+        // 安全移动野兽（考虑地形碰撞）
+        function moveBeastWithCollision(beast, dx, dy, speed) {
+            // 计算新位置（考虑地形效果）
+            const terrainMultiplier = getTerrainSpeedMultiplier(beast.x, beast.y);
+            const adjustedSpeed = speed * terrainMultiplier;
+            let newX = beast.x + dx * adjustedSpeed;
+            let newY = beast.y + dy * adjustedSpeed;
+
+            // 边界检查（考虑野兽半径）
+            newX = Math.max(beast.radius, Math.min(MAP_WIDTH * TILE_SIZE - beast.radius, newX));
+            newY = Math.max(beast.radius, Math.min(MAP_HEIGHT * TILE_SIZE - beast.radius, newY));
+
+            // 检查X方向移动
+            let canMoveX = false;
+            if (!checkCircleCollision(newX, beast.y, beast.radius)) {
+                canMoveX = true;
+                beast.x = newX;
+            }
+
+            // 检查Y方向移动
+            let canMoveY = false;
+            if (!checkCircleCollision(beast.x, newY, beast.radius)) {
+                canMoveY = true;
+                beast.y = newY;
+            }
+
+            // 如果对角线移动被某个方向阻挡，尝试另一个方向
+            if (!canMoveX && !canMoveY && dx !== 0 && dy !== 0) {
+                // 尝试仅X方向移动
+                if (!checkCircleCollision(newX, beast.y, beast.radius)) {
+                    beast.x = newX;
+                }
+                // 尝试仅Y方向移动
+                if (!checkCircleCollision(beast.x, newY, beast.radius)) {
+                    beast.y = newY;
+                }
+            }
+        }
+
+        // ====================
+        // PLAYER MOVEMENT
+        // ====================
+        function updatePlayer() {
+            // 更新玩家半径和大小（用于碰撞检测）
+            player.radius = calculatePlayerRadius();
+            player.width = player.radius * 2;
+            player.height = player.radius * 2;
+
+            // 减少无敌计时器
+            if (player.invincibleTimer > 0) {
+                player.invincibleTimer--;
+            }
+
+            let dx = 0, dy = 0;
+
+            if (keys['ArrowUp'] || keys['w'] || keys['W']) dy -= 1;
+            if (keys['ArrowDown'] || keys['s'] || keys['S']) dy += 1;
+            if (keys['ArrowLeft'] || keys['a'] || keys['A']) dx -= 1;
+            if (keys['ArrowRight'] || keys['d'] || keys['D']) dx += 1;
+
+            // Normalize diagonal movement
+            if (dx !== 0 && dy !== 0) {
+                dx *= 0.7071; // 1/sqrt(2)
+                dy *= 0.7071;
+            }
+
+            // Calculate new position with move speed modifier and terrain effect
+            const terrainMultiplier = getTerrainSpeedMultiplier(player.x, player.y);
+
+            // 体力影响移动速度
+            let energySpeedMultiplier = 1.0;
+            const energyPercentage = (player.energy / player.maxEnergy) * 100;
+            if (energyPercentage <= 20) {
+                energySpeedMultiplier = 0.5; // 体力低于20%，速度减少50%
+            } else if (energyPercentage <= 50) {
+                energySpeedMultiplier = 0.8; // 体力20%-50%，速度减少20%
+            }
+
+            const actualMoveSpeed = PLAYER_SPEED * (player.moveSpeed / 10) * terrainMultiplier * energySpeedMultiplier;
+            let newX = player.x + dx * actualMoveSpeed;
+            let newY = player.y + dy * actualMoveSpeed;
+
+            // Boundary and terrain collision check
+            // Check X movement separately from Y to allow sliding along obstacles
+            let canMoveX = false;
+            let canMoveY = false;
+
+            if (newX >= player.radius && newX <= MAP_WIDTH * TILE_SIZE - player.radius && canMoveTo(newX, player.y)) {
+                canMoveX = true;
+                player.x = newX;
+            }
+
+            if (newY >= player.radius && newY <= MAP_HEIGHT * TILE_SIZE - player.radius && canMoveTo(player.x, newY)) {
+                canMoveY = true;
+                player.y = newY;
+            }
+
+            // If diagonal movement was blocked in one direction, try to move in the other direction
+            if (!canMoveX && !canMoveY && dx !== 0 && dy !== 0) {
+                // Try X-only movement
+                if (newX >= player.radius && newX <= MAP_WIDTH * TILE_SIZE - player.radius && canMoveTo(newX, player.y)) {
+                    player.x = newX;
+                }
+                // Try Y-only movement
+                if (newY >= player.radius && newY <= MAP_HEIGHT * TILE_SIZE - player.radius && canMoveTo(player.x, newY)) {
+                    player.y = newY;
+                }
+            }
+
+            // Update explored map
+            updateExploredMap();
+
+            // Update energy
+            if (dx !== 0 || dy !== 0) {
+                player.energy = Math.max(0, player.energy - 0.8 / 60);
+                if (player.energy === 0 && player.invincibleTimer <= 0) {
+                    player.health = Math.max(0, player.health - 0.1);
+                }
+            } else {
+                player.energy = Math.min(player.maxEnergy, player.energy + 0.2 / 60);
+            }
+
+            // Update attack cooldown
+            if (player.attackCooldown > 0) {
+                player.attackCooldown--;
+            }
+        }
+
+        function updateExploredMap() {
+            const playerTileX = Math.floor(player.x / TILE_SIZE);
+            const playerTileY = Math.floor(player.y / TILE_SIZE);
+
+            for (let y = playerTileY - VIEW_RADIUS; y <= playerTileY + VIEW_RADIUS; y++) {
+                for (let x = playerTileX - VIEW_RADIUS; x <= playerTileX + VIEW_RADIUS; x++) {
+                    if (x >= 0 && x < MAP_WIDTH && y >= 0 && y < MAP_HEIGHT) {
+                        // Simple circular check
+                        const dx = x - playerTileX;
+                        const dy = y - playerTileY;
+                        if (dx*dx + dy*dy <= VIEW_RADIUS * VIEW_RADIUS) {
+                            exploredMap[y][x] = true;
+                        }
+                    }
+                }
+            }
+        }
+
+        // ====================
+        // BEAST AI
+        // ====================
+        function updateBeasts() {
+            for (let beast of beasts) {
+                if (beast.health <= 0) continue;
+
+                // 更新野兽半径（基于当前属性，用于碰撞检测）
+                beast.radius = calculateBeastRadius(beast);
+
+                // 更新饥饿度（逐渐减少）
+                beast.hunger = Math.max(0, beast.hunger - 0.05);
+                const isHungry = beast.hunger < 30;
+
+                // 寻找食物目标（仅对未驯服且饥饿的野兽）
+                let foodTarget = null;
+                let foodTargetDistance = Infinity;
+                const BEAST_VIEW_RADIUS = VIEW_RADIUS * 0.7 * TILE_SIZE;
+
+                if (!beast.tamed && isHungry) {
+                    // 食肉动物寻找猎物
+                    if (isCarnivore(beast.type)) {
+                        const preyTypes = getPreyTypes(beast.type);
+                        for (let otherBeast of beasts) {
+                            if (otherBeast.health <= 0) continue;
+                            if (otherBeast === beast) continue;
+                            if (!preyTypes.includes(otherBeast.type)) continue;
+
+                            const dx = otherBeast.x - beast.x;
+                            const dy = otherBeast.y - beast.y;
+                            const distance = Math.sqrt(dx*dx + dy*dy);
+                            if (distance < foodTargetDistance && distance < BEAST_VIEW_RADIUS) {
+                                foodTargetDistance = distance;
+                                foodTarget = { type: 'beast', target: otherBeast };
+                            }
+                        }
+                    }
+
+                    // 可以吃浆果的野兽寻找浆果
+                    if (canEatBerry(beast.type) && !foodTarget) {
+                        for (let item of items) {
+                            if (item.collected) continue;
+                            // 浆果类型：0=粉红经验(20exp), 1=力量, 2=绿经验(10exp), 3=蓝经验(10exp)
+                            if (item.type >= 0 && item.type <= 3) {
+                                const dx = item.x - beast.x;
+                                const dy = item.y - beast.y;
+                                const distance = Math.sqrt(dx*dx + dy*dy);
+                                if (distance < foodTargetDistance && distance < BEAST_VIEW_RADIUS) {
+                                    foodTargetDistance = distance;
+                                    foodTarget = { type: 'berry', target: item };
+                                }
+                            }
+                        }
+                    }
+                }
+
+                // 如果有食物目标，优先处理食物行为
+                if (foodTarget) {
+                    if (foodTarget.type === 'beast') {
+                        const targetBeast = foodTarget.target;
+                        const dx = targetBeast.x - beast.x;
+                        const dy = targetBeast.y - beast.y;
+                        const distance = Math.sqrt(dx*dx + dy*dy);
+
+                        // 向目标移动
+                        if (distance > TILE_SIZE) {
+                            moveBeastWithCollision(beast, dx / distance, dy / distance, beast.speed);
+                        }
+
+                        // 攻击如果足够近
+                        if (distance < TILE_SIZE * 1.5) {
+                            targetBeast.health -= beast.attack;
+
+                            // 如果目标死亡
+                            if (targetBeast.health <= 0) {
+                                // 增加饥饿度和经验值
+                                beast.hunger = Math.min(100, beast.hunger + 40);
+                                beast.exp += getBeastExp(targetBeast.type) * 2; // 双倍经验
+                                checkBeastLevelUp(beast);
+                            }
+                        }
+                    } else if (foodTarget.type === 'berry') {
+                        const berry = foodTarget.target;
+                        const dx = berry.x - beast.x;
+                        const dy = berry.y - beast.y;
+                        const distance = Math.sqrt(dx*dx + dy*dy);
+
+                        // 向浆果移动
+                        if (distance > TILE_SIZE/2) {
+                            moveBeastWithCollision(beast, dx / distance, dy / distance, beast.speed);
+                        }
+
+                        // 吃浆果如果足够近
+                        if (distance < TILE_SIZE) {
+                            berry.collected = true;
+                            // 增加饥饿度和少量经验值
+                            beast.hunger = Math.min(100, beast.hunger + 20);
+                            beast.exp += 5;
+                            checkBeastLevelUp(beast);
+                        }
+                    }
+                    // 处理完食物行为后，跳过原有行为，直接进行边界检查
+                    // 保持边界内
+                    beast.x = Math.max(TILE_SIZE/2, Math.min(MAP_WIDTH * TILE_SIZE - TILE_SIZE/2, beast.x));
+                    beast.y = Math.max(TILE_SIZE/2, Math.min(MAP_HEIGHT * TILE_SIZE - TILE_SIZE/2, beast.y));
+                    continue;
+                }
+
+                if (beast.tamed) {
+                    // Tamed dog behavior
+                    let target = null;
+                    let targetDistance = Infinity;
+
+                    // Find closest hostile beast to attack
+                    for (let otherBeast of beasts) {
+                        if (otherBeast.health <= 0) continue;
+                        if (otherBeast === beast) continue;
+                        if (!otherBeast.hostile && otherBeast.type !== 'wolf') continue;
+
+                        const dx = otherBeast.x - beast.x;
+                        const dy = otherBeast.y - beast.y;
+                        const distance = Math.sqrt(dx*dx + dy*dy);
+
+                        if (distance < targetDistance && distance < VIEW_RADIUS * TILE_SIZE) {
+                            targetDistance = distance;
+                            target = otherBeast;
+                        }
+                    }
+
+                    if (target) {
+                        // Attack the target
+                        const dx = target.x - beast.x;
+                        const dy = target.y - beast.y;
+                        const distance = Math.sqrt(dx*dx + dy*dy);
+
+                        if (distance > TILE_SIZE) {
+                            moveBeastWithCollision(beast, dx / distance, dy / distance, beast.speed);
+                        }
+
+                        // Attack if close enough
+                        if (distance < TILE_SIZE * 1.5) {
+                            target.health -= beast.attack;
+
+                            // If target dies from this attack, give rewards to player
+                            if (target.health <= 0) {
+                                // Give experience
+                                player.exp += getBeastExp(target.type);
+                                checkLevelUp();
+
+                                // Chance to get meat (70% chance for dog kills, same as player kills)
+                                if (Math.random() < 0.7) {
+                                    player.inventory.meat++;
+                                }
+
+                                // Count beast killed
+                                beastsKilled++;
+
+                                updateUI();
+                            }
+                        }
+                    } else {
+                        // No target, follow player
+                        const dx = player.x - beast.x;
+                        const dy = player.y - beast.y;
+                        const distance = Math.sqrt(dx*dx + dy*dy);
+
+                        if (distance > TILE_SIZE * 2) {
+                            moveBeastWithCollision(beast, dx / distance, dy / distance, beast.speed);
+                        }
+                    }
+                } else if (beast.hostile) {
+                    // Hostile beasts chase player
+                    const dx = player.x - beast.x;
+                    const dy = player.y - beast.y;
+                    const distance = Math.sqrt(dx*dx + dy*dy);
+
+                    // Update last attacked timer
+                    if (beast.lastAttackedTimer > 0) {
+                        beast.lastAttackedTimer--;
+                    }
+
+                    // Check if beast should stop chasing (5 seconds without being attacked)
+                    if (beast.lastAttackedTimer <= 0 && beast.type !== 'wolf') {
+                        // Stop chasing for non-wolf beasts
+                        beast.hostile = false;
+                        // Continue with passive behavior
+                        beast.direction += (Math.random() - 0.5) * 0.2;
+                        moveBeastWithCollision(beast, Math.cos(beast.direction), Math.sin(beast.direction), beast.speed * 0.3);
+                    } else if (beast.type === 'wolf') {
+                        // Wolf specific behavior - chase for 4 seconds then stop
+                        // 狼的行为：出现在玩家视野中1秒后开始攻击，攻击4秒后停止
+
+                        // Update chase timer
+                        if (beast.chaseTimer > 0) {
+                            beast.chaseTimer--;
+                        }
+
+                        // If wolf is currently chasing, continue chasing
+                        if (beast.chaseTimer > 0) {
+                            // Wolf is chasing player
+                            moveBeastWithCollision(beast, dx / distance, dy / distance, beast.speed);
+
+                            // Clear last attacked timer while chasing to prevent re-triggering after chase ends
+                            beast.lastAttackedTimer = 0;
+
+                            // Attack if close enough
+                            if (distance < TILE_SIZE) {
+                                if (player.invincibleTimer <= 0) {
+                                    player.health -= beast.attack / (player.defense + 1);
+                                }
+                            }
+                        } else {
+                            // Wolf is not chasing
+
+                            // After chasing ends, wolf becomes passive only if not in player's view
+                            if (beast.chaseTimer <= 0 && !isInView(beast.x, beast.y)) {
+                                beast.hostile = false;
+                                beast.inViewTimer = 0; // Reset view timer when becoming passive
+                            }
+
+                            // Check if player attacked the wolf recently
+                            if (beast.lastAttackedTimer > 0) {
+                                // Player attacked wolf - start chasing immediately for 4 seconds
+                                beast.chaseTimer = 240; // 4 seconds at 60fps
+                                beast.inViewTimer = 0; // Reset view timer
+                                beast.lastAttackedTimer = 0; // Clear attack timer to prevent re-triggering
+                                moveBeastWithCollision(beast, dx / distance, dy / distance, beast.speed);
+
+                                // Attack if close enough
+                                if (distance < TILE_SIZE) {
+                                    if (player.invincibleTimer <= 0) {
+                                        player.health -= beast.attack / (player.defense + 1);
+                                    }
+                                }
+                            }
+                            // Check if wolf is in player's view
+                            else if (isInView(beast.x, beast.y)) {
+                                // Wolf is in player's view
+                                if (beast.inViewTimer < 60) {
+                                    // Not yet 1 second (60 frames) - increase timer and random movement
+                                    beast.inViewTimer++;
+                                    beast.direction += (Math.random() - 0.5) * 0.5;
+                                    moveBeastWithCollision(beast, Math.cos(beast.direction), Math.sin(beast.direction), beast.speed * 0.5);
+                                } else {
+                                    // 1 second has passed - start chasing for 4 seconds
+                                    beast.chaseTimer = 240; // 4 seconds at 60fps
+                                    beast.inViewTimer = 0; // Reset view timer
+                                    moveBeastWithCollision(beast, dx / distance, dy / distance, beast.speed);
+
+                                    // Attack if close enough
+                                    if (distance < TILE_SIZE) {
+                                        if (player.invincibleTimer <= 0) {
+                                            player.health -= beast.attack / (player.defense + 1);
+                                        }
+                                    }
+                                }
+                            } else {
+                                // Wolf not in player's view - reset view timer and random movement
+                                beast.inViewTimer = 0;
+                                beast.direction += (Math.random() - 0.5) * 0.5;
+                                moveBeastWithCollision(beast, Math.cos(beast.direction), Math.sin(beast.direction), beast.speed * 0.5);
+                            }
+                        }
+                    } else {
+                        // Non-wolf hostile beasts (provoked by player attack) chase player immediately
+                        moveBeastWithCollision(beast, dx / distance, dy / distance, beast.speed);
+
+                        // Attack if close enough
+                        if (distance < TILE_SIZE) {
+                            if (player.invincibleTimer <= 0) {
+                                player.health -= beast.attack / (player.defense + 1);
+                            }
+                        }
+                    }
+                } else {
+                    // Passive beasts wander
+                    // Special handling for wolves: check if in player's view
+                    if (beast.type === 'wolf') {
+                        // Wolf not hostile but might be in player's view
+                        if (isInView(beast.x, beast.y)) {
+                            // Wolf is in player's view
+                            if (beast.inViewTimer < 60) {
+                                // Not yet 1 second (60 frames) - increase timer and random movement
+                                beast.inViewTimer++;
+                                beast.direction += (Math.random() - 0.5) * 0.5;
+                                moveBeastWithCollision(beast, Math.cos(beast.direction), Math.sin(beast.direction), beast.speed * 0.5);
+                            } else {
+                                // 1 second has passed - become hostile and start chasing for 4 seconds
+                                beast.hostile = true;
+                                beast.chaseTimer = 240; // 4 seconds at 60fps
+                                beast.inViewTimer = 0; // Reset view timer
+
+                                // Move towards player
+                                const dx = player.x - beast.x;
+                                const dy = player.y - beast.y;
+                                const distance = Math.sqrt(dx*dx + dy*dy);
+                                if (distance > 0) {
+                                    moveBeastWithCollision(beast, dx / distance, dy / distance, beast.speed);
+                                }
+                            }
+                        } else {
+                            // Wolf not in player's view - reset view timer and random movement
+                            beast.inViewTimer = 0;
+                            beast.direction += (Math.random() - 0.5) * 0.2;
+                            moveBeastWithCollision(beast, Math.cos(beast.direction), Math.sin(beast.direction), beast.speed * 0.3);
+                        }
+                    } else {
+                        // Other passive beasts wander normally
+                        beast.direction += (Math.random() - 0.5) * 0.2;
+                        moveBeastWithCollision(beast, Math.cos(beast.direction), Math.sin(beast.direction), beast.speed * 0.3);
+                    }
+                }
+
+                // Keep within bounds
+                beast.x = Math.max(TILE_SIZE/2, Math.min(MAP_WIDTH * TILE_SIZE - TILE_SIZE/2, beast.x));
+                beast.y = Math.max(TILE_SIZE/2, Math.min(MAP_HEIGHT * TILE_SIZE - TILE_SIZE/2, beast.y));
+            }
+        }
+
+        function updateFires() {
+            // Update fire durations and remove expired fires
+            for (let i = fires.length - 1; i >= 0; i--) {
+                // Skip permanent fires (duration = -1)
+                if (fires[i].duration === -1) continue;
+
+                fires[i].duration--;
+                if (fires[i].duration <= 0) {
+                    fires.splice(i, 1);
+                }
+            }
+        }
+
+        // ====================
+        // COLLISION & INTERACTION
+        // ====================
+        function checkItemCollisions() {
+            for (let item of items) {
+                if (item.collected) continue;
+
+                const dx = item.x - player.x;
+                const dy = item.y - player.y;
+                const distance = Math.sqrt(dx*dx + dy*dy);
+
+                if (distance < TILE_SIZE * 1.5) {
+                    collectItem(item);
+                }
+            }
+        }
+
+        function collectItem(item) {
+            item.collected = true;
+
+            switch(item.type) {
+                case 0: // 粉红经验浆果(20exp)
+                    player.exp += 20;
+                    checkLevelUp();
+                    break;
+                case 1: // 力量浆果(2力量)
+                    player.strength += 2;
+                    break;
+                case 2: // 绿经验浆果(10exp)
+                    player.exp += 10;
+                    checkLevelUp();
+                    break;
+                case 3: // 蓝经验浆果(10exp)
+                    player.exp += 10;
+                    checkLevelUp();
+                    break;
+                case 4: // Weapon material
+                    player.inventory.material_weapon++;
+                    break;
+                case 5: // Armor material
+                    player.inventory.material_armor++;
+                    break;
+                case 6: // Firewood
+                    player.inventory.firewood++;
+                    break;
+            }
+
+            updateUI();
+        }
+
+        function checkRestPointCollisions() {
+            for (let restPoint of restPoints) {
+                if (restPoint.used) continue;
+
+                const dx = restPoint.x - player.x;
+                const dy = restPoint.y - player.y;
+                const distance = Math.sqrt(dx*dx + dy*dy);
+
+                if (distance < TILE_SIZE * 1.5) {
+                    // Player touched rest point
+                    restPoint.used = true;
+                    player.health = player.maxHealth;
+                    player.energy = player.maxEnergy;
+                    showMessage("触碰休息点位！生命值和体力已完全恢复。");
+                    updateUI();
+                }
+            }
+        }
+
+        // ====================
+        // UI UPDATES
+        // ====================
+        function updateUI() {
+            // Update overlay
+            document.getElementById('health').textContent = Math.floor(player.health);
+            document.getElementById('energy').textContent = Math.floor(player.energy);
+            document.getElementById('position').textContent =
+                `${Math.floor(player.x)}, ${Math.floor(player.y)}`;
+
+            // Update stats
+            document.getElementById('level').textContent = player.level;
+            document.getElementById('exp').textContent = `${player.exp}/${player.expToNextLevel}`;
+            document.getElementById('strength').textContent = player.strength;
+            document.getElementById('defense').textContent = player.defense;
+            document.getElementById('attackSpeed').textContent = player.attackSpeed;
+            document.getElementById('moveSpeed').textContent = player.moveSpeed;
+
+            // Update inventory display
+            const inventoryEl = document.getElementById('inventory');
+            inventoryEl.innerHTML = '';
+
+            const inventoryItems = [
+                {id: 'meat', name: '生肉', count: player.inventory.meat},
+                {id: 'cookedMeat', name: '熟肉', count: player.inventory.cookedMeat},
+                {id: 'firewood', name: '木柴', count: player.inventory.firewood},
+                {id: 'material_weapon', name: '武器材料', count: player.inventory.material_weapon},
+                {id: 'material_armor', name: '防具材料', count: player.inventory.material_armor}
+            ];
+
+            for (let item of inventoryItems) {
+                if (item.count > 0) {
+                    const itemEl = document.createElement('div');
+                    itemEl.className = 'inventory-item';
+                    itemEl.innerHTML = `
+                        <div class="inventory-item-count">${item.count}</div>
+                        <div>${item.name}</div>
+                    `;
+                    inventoryEl.appendChild(itemEl);
+                }
+            }
+
+            // Update companions
+            const companionsEl = document.getElementById('companions');
+            if (player.companions.length > 0) {
+                companionsEl.innerHTML = '';
+                for (let companion of player.companions) {
+                    const companionEl = document.createElement('div');
+                    companionEl.className = 'inventory-item';
+                    companionEl.innerHTML = `
+                        <div><strong>${companion.type}</strong></div>
+                        <div>生命: ${Math.floor(companion.health)}/${companion.maxHealth}</div>
+                        <div>等级: ${companion.level}</div>
+                        <div>已吃: ${companion.meatEaten}/3块肉</div>
+                    `;
+                    companionsEl.appendChild(companionEl);
+                }
+            } else {
+                companionsEl.innerHTML = '<p style="color: #a0ffc8;">暂无伙伴。驯服狗成为你的伙伴！</p>';
+            }
+        }
+
+        // ====================
+        // GAME LOOP
+        // ====================
+        function gameLoop() {
+            // Clear canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Check if game is over
+            if (gameOver) {
+                drawGameOverScreen();
+                // Still continue the game loop for input handling
+                requestAnimationFrame(gameLoop);
+                return;
+            }
+
+            // Update game state
+            updatePlayer();
+
+            // Check if player died
+            if (player.health <= 0) {
+                gameOver = true;
+                drawGameOverScreen();
+                // Still continue the game loop for input handling
+                requestAnimationFrame(gameLoop);
+                return;
+            }
+
+            autoAttack(); // Auto attack beasts in range
+            updateBeasts();
+            updateFires();
+            checkItemCollisions();
+            checkRestPointCollisions();
+            updateMessageSystem(); // Update message display
+
+            // Draw everything
+            drawMap();
+
+            // Update UI
+            updateUI();
+
+            // Increment game time
+            gameTime++;
+
+            // Request next frame
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Draw game over screen
+        function drawGameOverScreen() {
+            // Semi-transparent black overlay
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.7)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Game over text
+            ctx.font = 'bold 48px Arial';
+            ctx.fillStyle = '#ff4444';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('游戏结束', canvas.width / 2, canvas.height / 2 - 50);
+
+            // Statistics
+            ctx.font = '24px Arial';
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText(`生存时间: ${Math.floor(gameTime / 60)}秒`, canvas.width / 2, canvas.height / 2);
+            ctx.fillText(`等级: ${player.level}`, canvas.width / 2, canvas.height / 2 + 40);
+            ctx.fillText(`击杀野兽: ${calculateBeastsKilled()}`, canvas.width / 2, canvas.height / 2 + 80);
+
+            // Restart instruction
+            ctx.font = '20px Arial';
+            ctx.fillStyle = '#aaaaaa';
+            ctx.fillText('按任意键重新开始游戏', canvas.width / 2, canvas.height / 2 + 140);
+        }
+
+        // Helper function to calculate beasts killed
+        function calculateBeastsKilled() {
+            return beastsKilled;
+        }
+
+        // ====================
+        // INPUT HANDLING
+        // ====================
+        window.addEventListener('keydown', (e) => {
+            // Check if game is over - any key restarts
+            if (gameOver) {
+                restartGame();
+                return;
+            }
+
+            keys[e.key] = true;
+
+            // Handle special keys
+            if (e.key === 't' || e.key === 'T') {
+                // Attempt to tame
+                attemptTame();
+            } else if (e.key === 'f' || e.key === 'F') {
+                // Cook or start fire
+                attemptCook();
+            } else if (e.key === 'c' || e.key === 'C') {
+                // Craft weapon or armor
+                attemptCraft();
+            } else if (e.key === 'r' || e.key === 'R') {
+                // Rest to recover health and energy
+                attemptRest();
+            } else if (e.key === 'q' || e.key === 'Q') {
+                // Eat cooked meat
+                attemptEat();
+            } else if (e.key === 'g' || e.key === 'G') {
+                // Feed dog
+                feedDog();
+            }
+        });
+
+        window.addEventListener('keyup', (e) => {
+            keys[e.key] = false;
+        });
+
+        // Button event listeners
+        document.getElementById('tameBtn').addEventListener('click', attemptTame);
+        document.getElementById('feedBtn').addEventListener('click', feedDog);
+        document.getElementById('cookBtn').addEventListener('click', attemptCook);
+        document.getElementById('craftBtn').addEventListener('click', attemptCraft);
+        document.getElementById('eatBtn').addEventListener('click', attemptEat);
+        document.getElementById('restBtn').addEventListener('click', attemptRest);
+
+        // ====================
+        // ACTION FUNCTIONS
+        // ====================
+
+        function getBeastExp(type) {
+            switch(type) {
+                case 'rabbit': return 8;
+                case 'eagle': return 12;
+                case 'dog': return 15;
+                case 'wolf': return 25;
+                case 'lion': return 40;
+                case 'snake': return 10;
+                case 'horse': return 20;
+                default: return 10;
+            }
+        }
+
+        function getActualAttackCooldown() {
+            // 基础冷却40帧，受攻速影响
+            // attackSpeed=8时冷却40帧，attackSpeed越高冷却越短
+            const baseCooldown = 40;
+            const minCooldown = 8; // 最低冷却
+            const calculated = Math.floor(baseCooldown * (8 / player.attackSpeed));
+            return Math.max(minCooldown, calculated);
+        }
+
+        function autoAttack() {
+            // Only attack if cooldown is ready
+            if (player.attackCooldown > 0) return;
+
+            const attackRange = TILE_SIZE * 2; // Player attack range
+            let attackedAny = false;
+
+            // Attack all beasts in range except dogs
+            for (let beast of beasts) {
+                if (beast.health <= 0) continue;
+                if (beast.type === 'dog' && beast.tamed) continue; // Skip tamed dogs, allow attacking wild dogs
+
+                const dx = beast.x - player.x;
+                const dy = beast.y - player.y;
+                const distance = Math.sqrt(dx*dx + dy*dy);
+
+                if (distance < attackRange) {
+                    // Calculate damage based on player strength
+                    const damage = player.strength + Math.random() * 5;
+                    beast.health -= damage;
+
+                    // If beast dies
+                    if (beast.health <= 0) {
+                        // Gain experience
+                        player.exp += getBeastExp(beast.type);
+
+                        // Chance to get meat
+                        if (Math.random() < 0.7) {
+                            player.inventory.meat++;
+                        }
+
+                        // Check level up
+                        checkLevelUp();
+
+                        // Count beast killed
+                        beastsKilled++;
+                    } else {
+                        // Beast becomes hostile if not already
+                        beast.hostile = true;
+                        beast.lastAttackedTimer = 300; // 5 seconds at 60fps, resets on each attack
+                    }
+
+                    attackedAny = true;
+                }
+            }
+
+            // Set cooldown if any attack happened
+            if (attackedAny) {
+                player.attackCooldown = getActualAttackCooldown();
+                updateUI();
+            }
+        }
+
+        function checkLevelUp() {
+            if (player.exp >= player.expToNextLevel) {
+                player.level++;
+                player.exp -= player.expToNextLevel;
+                player.expToNextLevel = Math.floor(player.expToNextLevel * 1.5);
+
+                // Increase stats
+                player.maxHealth += 10;
+                player.health = player.maxHealth;
+                player.maxEnergy += 10;
+                player.energy = player.maxEnergy;
+                player.strength += 2;
+                player.attackSpeed += 1;
+                player.moveSpeed += 1;
+
+                updateUI();
+            }
+        }
+
+        function checkBeastLevelUp(beast) {
+            if (beast.exp >= beast.expToNextLevel) {
+                beast.level++;
+                beast.exp -= beast.expToNextLevel;
+                beast.expToNextLevel = Math.floor(beast.expToNextLevel * 1.5);
+
+                // 应用等级加成
+                const multiplier = getBeastLevelMultiplier(beast.level);
+                const oldMaxHealth = beast.maxHealth;
+                beast.maxHealth = Math.floor(getBeastHealth(beast.type) * multiplier);
+                beast.attack = Math.floor(getBeastAttack(beast.type) * multiplier);
+                beast.speed = getBeastSpeed(beast.type) * multiplier;
+
+                // 按比例调整当前生命值
+                if (oldMaxHealth > 0) {
+                    beast.health = Math.floor(beast.health * (beast.maxHealth / oldMaxHealth));
+                } else {
+                    beast.health = beast.maxHealth;
+                }
+            }
+        }
+
+
+        function attemptTame() {
+            // Find closest dog
+            let closestDog = null;
+            let closestDistance = TILE_SIZE * 2;
+
+            for (let beast of beasts) {
+                if (beast.health <= 0 || beast.tamed) continue;
+                if (beast.type !== 'dog') continue;
+
+                const dx = beast.x - player.x;
+                const dy = beast.y - player.y;
+                const distance = Math.sqrt(dx*dx + dy*dy);
+
+                if (distance < closestDistance) {
+                    closestDistance = distance;
+                    closestDog = beast;
+                }
+            }
+
+            if (closestDog && player.inventory.meat > 0) {
+                // Feed dog meat
+                player.inventory.meat--;
+
+                // 50% chance to tame
+                if (Math.random() < 0.5) {
+                    closestDog.tamed = true;
+                    closestDog.hostile = false;
+                    closestDog.meatEaten = 0; // 重置吃肉计数
+                    player.companions.push(closestDog);
+                    showMessage("成功驯服了狗！");
+                } else {
+                    showMessage("驯服失败！狗逃走了。");
+                    // Remove the dog if tame fails
+                    closestDog.health = 0;
+                    beastsKilled++;
+
+                    // Give player some compensation for the lost meat
+                    // 30% chance to get dog meat when tame fails
+                    if (Math.random() < 0.3) {
+                        player.inventory.meat++;
+                        showMessage("你获得了狗肉。");
+                    }
+                }
+
+                updateUI();
+            } else if (!closestDog) {
+                showMessage("附近没有可驯服的狗！");
+            } else {
+                showMessage("你需要肉来驯服狗！");
+            }
+        }
+
+        function feedDog() {
+            // 找到离玩家最近的已驯服狗
+            let closestDog = null;
+            let closestDistance = TILE_SIZE * 2;
+
+            for (let beast of beasts) {
+                if (beast.health <= 0) continue;
+                if (!beast.tamed) continue;
+                if (beast.type !== 'dog') continue;
+
+                const dx = beast.x - player.x;
+                const dy = beast.y - player.y;
+                const distance = Math.sqrt(dx*dx + dy*dy);
+
+                if (distance < closestDistance) {
+                    closestDistance = distance;
+                    closestDog = beast;
+                }
+            }
+
+            if (closestDog) {
+                // 检查狗是否已经吃了3块肉
+                if (closestDog.meatEaten >= 3) {
+                    showMessage("这只狗已经吃了3块肉，不能再吃了！");
+                    return;
+                }
+
+                // 检查玩家是否有生肉
+                if (player.inventory.meat > 0) {
+                    // 消耗一块生肉
+                    player.inventory.meat--;
+                    // 狗吃一块肉
+                    closestDog.meatEaten++;
+
+                    // 恢复狗的生命值（50%最大生命值）
+                    const healAmount = Math.floor(closestDog.maxHealth * 0.5);
+                    closestDog.health = Math.min(closestDog.maxHealth, closestDog.health + healAmount);
+
+                    // 给狗增加经验值（50经验）
+                    closestDog.exp += 50;
+                    checkBeastLevelUp(closestDog);
+
+                    // 显示喂食效果
+                    showMessage(`喂食成功！狗恢复了${healAmount}点生命值，获得了50经验。\n已吃${closestDog.meatEaten}/3块肉。`);
+
+                    updateUI();
+                } else {
+                    showMessage("你没有生肉可以喂狗！");
+                }
+            } else {
+                showMessage("附近没有已驯服的狗！");
+            }
+        }
+
+        function attemptCook() {
+            // First, check if there's a fire nearby
+            let hasFireNearby = false;
+            for (let fire of fires) {
+                const dx = fire.x - player.x;
+                const dy = fire.y - player.y;
+                const distance = Math.sqrt(dx*dx + dy*dy);
+                if (distance < TILE_SIZE * 3) {
+                    hasFireNearby = true;
+                    break;
+                }
+            }
+
+            if (!hasFireNearby) {
+                // No fire nearby
+                showMessage("你需要靠近火堆才能烹饪肉！");
+                return;
+            }
+
+            // Fire nearby, try to cook meat
+            if (player.inventory.meat > 0) {
+                player.inventory.meat--;
+                player.inventory.cookedMeat++;
+                updateUI();
+            } else {
+                showMessage("你需要生肉来烹饪！");
+            }
+        }
+
+        function attemptEat() {
+            if (player.inventory.cookedMeat > 0) {
+                player.inventory.cookedMeat--;
+                player.health = Math.min(player.maxHealth, player.health + 30);
+                updateUI();
+            } else {
+                showMessage("你需要熟肉来进食！");
+            }
+        }
+
+        function useBerry(type) {
+            // type: 0=exp, 1=strength, 2=经验（原敏捷）, 3=经验（原幸运）
+            const berryNames = ['berries_exp', 'berries_strength', 'berries_exp2', 'berries_exp3'];
+            const berryName = berryNames[type];
+
+            if (player.inventory[berryName] > 0) {
+                player.inventory[berryName]--;
+
+                switch(type) {
+                    case 0: // EXP
+                        player.exp += 20;
+                        checkLevelUp();
+                        break;
+                    case 1: // Strength
+                        player.strength += 2;
+                        break;
+                    case 2: // 经验（原敏捷）
+                        player.exp += 10;
+                        checkLevelUp();
+                        break;
+                    case 3: // 经验（原幸运）
+                        player.exp += 10;
+                        checkLevelUp();
+                        break;
+                }
+                updateUI();
+            } else {
+                showMessage(`没有可用的${berryName.replace('_', '')}！`);
+            }
+        }
+
+        function attemptCraft() {
+            let weaponsCrafted = 0;
+            let armorsCrafted = 0;
+
+            // Craft as many weapons as possible with available materials
+            while (player.inventory.material_weapon >= 3) {
+                player.inventory.material_weapon -= 3;
+                player.strength += 5;
+                weaponsCrafted++;
+            }
+
+            // Craft as many armors as possible with available materials
+            while (player.inventory.material_armor >= 2) {
+                player.inventory.material_armor -= 2;
+                player.defense += 5;
+                armorsCrafted++;
+            }
+
+            // Show results
+            if (weaponsCrafted > 0 && armorsCrafted > 0) {
+                showMessage(`批量制作完成！\n制作了 ${weaponsCrafted} 件武器（力量+${weaponsCrafted * 5}）\n制作了 ${armorsCrafted} 件防具（防御+${armorsCrafted * 5}）`);
+            } else if (weaponsCrafted > 0) {
+                showMessage(`批量制作完成！\n制作了 ${weaponsCrafted} 件武器（力量+${weaponsCrafted * 5}）`);
+            } else if (armorsCrafted > 0) {
+                showMessage(`批量制作完成！\n制作了 ${armorsCrafted} 件防具（防御+${armorsCrafted * 5}）`);
+            } else {
+                showMessage("材料不足无法制作！需要3个武器材料或2个防具材料。");
+                return;
+            }
+
+            updateUI();
+        }
+
+        function attemptRest() {
+            // Check if player is moving
+            const isMoving = keys['ArrowUp'] || keys['ArrowDown'] || keys['ArrowLeft'] || keys['ArrowRight'] ||
+                             keys['w'] || keys['W'] || keys['s'] || keys['S'] || keys['a'] || keys['A'] || keys['d'] || keys['D'];
+
+            if (!isMoving) {
+                player.energy = Math.min(player.maxEnergy, player.energy + 20);
+                updateUI();
+                showMessage("休息中... 体力恢复了。");
+            } else {
+                showMessage("移动时无法休息！");
+            }
+        }
+
+        // ====================
+        // INITIALIZATION
+        // ====================
+        function init() {
+            generateMap();
+            // Mark initial area as explored
+            updateExploredMap();
+            updateUI();
+
+            // Initialize zoom controls
+            updateZoom();
+
+            // Add zoom button event listeners
+            document.getElementById('zoomInBtn').addEventListener('click', zoomIn);
+            document.getElementById('zoomOutBtn').addEventListener('click', zoomOut);
+            document.getElementById('zoomResetBtn').addEventListener('click', resetZoom);
+
+            // Add mouse wheel zoom with Ctrl key
+            canvas.addEventListener('wheel', handleWheelZoom, { passive: false });
+
+            // Add fullscreen button event listener
+            document.getElementById('fullscreenBtn').addEventListener('click', toggleFullscreen);
+            updateFullscreenButton(); // Set initial button text
+
+            // Add click event for instructions header to toggle expansion
+            const instructionsHeader = document.querySelector('.instructions-header');
+            if (instructionsHeader) {
+                instructionsHeader.addEventListener('click', function() {
+                    const instructions = this.closest('.instructions');
+                    if (instructions) {
+                        instructions.classList.toggle('expanded');
+                    }
+                });
+            }
+
+            // Add click events for instruction blocks
+            const instructionBlocks = document.querySelectorAll('.instruction-block-header');
+            instructionBlocks.forEach(header => {
+                header.addEventListener('click', function() {
+                    const block = this.closest('.instruction-block');
+                    if (block) {
+                        block.classList.toggle('expanded');
+                    }
+                });
+            });
+
+            gameLoop();
+        }
+
+        function restartGame() {
+            // Reset game state
+            gameOver = false;
+            gameTime = 0;
+            beastsKilled = 0;
+
+            // Reset instructions to collapsed state
+            const instructions = document.querySelector('.instructions');
+            if (instructions) {
+                instructions.classList.remove('expanded');
+            }
+
+            // Reset instruction blocks to collapsed state
+            const instructionBlocks = document.querySelectorAll('.instruction-block');
+            instructionBlocks.forEach(block => {
+                block.classList.remove('expanded');
+            });
+
+            // Reset zoom to default
+            resetZoom();
+
+            // Clear input keys
+            for (let key in keys) {
+                delete keys[key];
+            }
+
+            // Reset player to initial state
+            player = {
+                x: MAP_WIDTH * TILE_SIZE / 2,
+                y: MAP_HEIGHT * TILE_SIZE / 2,
+                width: TILE_SIZE * 0.8,
+                height: TILE_SIZE * 0.8,
+                radius: TILE_SIZE * 0.4,
+                health: 70,
+                maxHealth: 70,
+                energy: 80,
+                maxEnergy: 80,
+                level: 1,
+                exp: 0,
+                expToNextLevel: 100,
+                strength: 8,
+                defense: 3,
+                attackSpeed: 8, // 影响攻击冷却时间
+                moveSpeed: 8, // 影响移动速度
+                attackCooldown: 0,
+                attackCooldownMax: 30, // 30 frames = 0.5 seconds at 60fps
+                invincibleTimer: 180, // 3 seconds of invincibility at start (60fps * 3)
+                inventory: {
+                    meat: 0,
+                    cookedMeat: 0,
+                    firewood: 0,
+                    material_weapon: 0,
+                    material_armor: 0
+                },
+                companions: []
+            };
+
+            // Clear existing arrays
+            items = [];
+            beasts = [];
+            fires = [];
+            restPoints = [];
+
+            // Regenerate map
+            generateMap();
+
+            // Mark initial area as explored
+            updateExploredMap();
+
+            // Update UI
+            updateUI();
+
+            // Note: gameLoop is already running, will resume normal operation
+            // since gameOver is now false
+        }
+
+        // Start the game when page loads
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
