@@ -12,8 +12,8 @@
         }
         body {
             font-family: 'Microsoft YaHei', 'SimHei', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #1a472a 0%, #0c2d1a 100%);
-            color: #f0f0f0;
+            background: linear-gradient(135deg, #0a2b1a 0%, #1a472a 50%, #2a1a0c 100%);
+            color: #ffffff;
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -30,12 +30,12 @@
         h1 {
             font-size: 3rem;
             margin-bottom: 10px;
-            text-shadow: 0 0 10px #00ff88;
+            text-shadow: 0 0 15px #00ff88;
             color: #ffffff;
         }
         .subtitle {
             font-size: 1.2rem;
-            color: #a0ffc8;
+            color: #c0ffe0;
             margin-bottom: 30px;
         }
         .game-container {
@@ -53,7 +53,7 @@
             height: 100vh !important;
             max-width: none !important;
             padding: 20px;
-            background: linear-gradient(135deg, #1a472a 0%, #0c2d1a 100%);
+            background: linear-gradient(135deg, #0a2b1a 0%, #1a472a 50%, #2a1a0c 100%);
             border-radius: 0;
             gap: 40px;
             flex-wrap: nowrap;
@@ -65,7 +65,7 @@
             height: 100vh !important;
             max-width: none !important;
             padding: 20px;
-            background: linear-gradient(135deg, #1a472a 0%, #0c2d1a 100%);
+            background: linear-gradient(135deg, #0a2b1a 0%, #1a472a 50%, #2a1a0c 100%);
             border-radius: 0;
             gap: 40px;
             flex-wrap: nowrap;
@@ -77,7 +77,7 @@
             height: 100vh !important;
             max-width: none !important;
             padding: 20px;
-            background: linear-gradient(135deg, #1a472a 0%, #0c2d1a 100%);
+            background: linear-gradient(135deg, #0a2b1a 0%, #1a472a 50%, #2a1a0c 100%);
             border-radius: 0;
             gap: 40px;
             flex-wrap: nowrap;
@@ -89,7 +89,7 @@
             height: 100vh !important;
             max-width: none !important;
             padding: 20px;
-            background: linear-gradient(135deg, #1a472a 0%, #0c2d1a 100%);
+            background: linear-gradient(135deg, #0a2b1a 0%, #1a472a 50%, #2a1a0c 100%);
             border-radius: 0;
             gap: 40px;
             flex-wrap: nowrap;
@@ -274,7 +274,7 @@
 
         .game-area {
             flex: 1;
-            min-width: 800px;
+            min-width: 0;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -292,9 +292,12 @@
             border-radius: 8px;
             overflow: hidden;
             box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
-            background-color: #111;
-            width: 1000px;
-            height: 700px;
+            background-color: #0a1f14;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1000/700;
+            max-width: 1000px;
+            max-height: 700px;
             transform-origin: top left;
             transition: transform 0.1s ease;
         }
@@ -313,23 +316,25 @@
             pointer-events: none;
         }
         .sidebar {
-            flex: 0 0 350px;
+            flex: 0 1 350px;
             display: flex;
             flex-direction: column;
             gap: 20px;
+            max-width: 100%;
         }
         .panel {
-            background: rgba(30, 60, 40, 0.8);
-            border: 2px solid #2a5c3d;
+            background: rgba(20, 40, 25, 0.85);
+            border: 2px solid #1a472a;
             border-radius: 10px;
             padding: 20px;
-            box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.3);
         }
         .panel h2 {
             color: #00ff88;
             margin-bottom: 15px;
             font-size: 1.5rem;
-            border-bottom: 2px solid #2a5c3d;
+            border-bottom: 2px solid #1a472a;
+            text-shadow: 0 0 5px rgba(0, 255, 136, 0.5);
             padding-bottom: 8px;
         }
         .stats-grid {
@@ -344,7 +349,7 @@
             border-bottom: 1px solid rgba(255,255,255,0.1);
         }
         .stat-name {
-            color: #a0ffc8;
+            color: #c0ffe0;
         }
         .stat-value {
             font-weight: bold;
@@ -358,7 +363,7 @@
         }
         .inventory-item {
             background: rgba(40, 80, 50, 0.6);
-            border: 1px solid #2a5c3d;
+            border: 1px solid #1a472a;
             border-radius: 6px;
             padding: 10px;
             text-align: center;
@@ -376,7 +381,7 @@
             margin-top: 15px;
         }
         button {
-            background: linear-gradient(to bottom, #2a5c3d, #1a3c28);
+            background: linear-gradient(to bottom, #2a5c3d, #3a7c4d, #1a3c28);
             color: white;
             border: none;
             border-radius: 6px;
@@ -387,7 +392,7 @@
             border: 1px solid #00ff88;
         }
         button:hover {
-            background: linear-gradient(to bottom, #3a6c4d, #2a4c38);
+            background: linear-gradient(to bottom, #3a6c4d, #4a8c5d, #2a4c38);
             transform: translateY(-2px);
             box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
         }
@@ -396,7 +401,7 @@
         }
         .instructions {
             font-size: 0.9rem;
-            color: #a0ffc8;
+            color: #c0ffe0;
             line-height: 1.5;
             margin-top: 30px;
             max-width: 800px;
@@ -460,7 +465,7 @@
             flex: 1;
             min-width: 200px;
             background: rgba(40, 80, 50, 0.3);
-            border: 1px solid #2a5c3d;
+            border: 1px solid #1a472a;
             border-radius: 6px;
             overflow: hidden;
             display: flex;
@@ -474,7 +479,7 @@
             cursor: pointer;
             padding: 12px 15px;
             background: rgba(30, 60, 40, 0.5);
-            border-bottom: 1px solid #2a5c3d;
+            border-bottom: 1px solid #1a472a;
         }
 
         .instruction-block-header:hover {
@@ -519,7 +524,7 @@
 
         .instruction-block-content li {
             margin-bottom: 6px;
-            color: #a0ffc8;
+            color: #c0ffe0;
         }
         .key {
             display: inline-block;
@@ -559,6 +564,72 @@
             }
         }
 
+        @media (max-width: 600px) {
+            .game-container {
+                gap: 15px;
+            }
+            .game-canvas-container {
+                max-width: 100%;
+                max-height: 400px;
+            }
+            .ui-overlay {
+                font-size: 14px;
+                top: 10px;
+                left: 10px;
+            }
+            .zoom-controls {
+                top: 5px;
+                right: 5px;
+                padding: 6px 8px;
+            }
+            .panel {
+                padding: 15px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .subtitle {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            body {
+                padding: 10px;
+            }
+            .game-container {
+                gap: 10px;
+            }
+            .game-canvas-container {
+                max-height: 300px;
+            }
+            .ui-overlay {
+                font-size: 12px;
+                top: 5px;
+                left: 5px;
+            }
+            .zoom-controls {
+                padding: 4px 6px;
+            }
+            .zoom-controls button {
+                width: 25px;
+                height: 25px;
+                font-size: 16px;
+            }
+            .panel {
+                padding: 10px;
+            }
+            h1 {
+                font-size: 1.5rem;
+            }
+            .subtitle {
+                font-size: 0.9rem;
+            }
+            .instructions-header {
+                padding: 10px 15px;
+            }
+        }
+
         /* Message animations */
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
@@ -587,7 +658,7 @@
         }
 
         .zoom-controls button {
-            background: linear-gradient(to bottom, #2a5c3d, #1a3c28);
+            background: linear-gradient(to bottom, #2a5c3d, #3a7c4d, #1a3c28);
             color: white;
             border: none;
             border-radius: 4px;
@@ -604,7 +675,7 @@
         }
 
         .zoom-controls button:hover {
-            background: linear-gradient(to bottom, #3a6c4d, #2a4c38);
+            background: linear-gradient(to bottom, #3a6c4d, #4a8c5d, #2a4c38);
             transform: translateY(-2px);
             box-shadow: 0 0 8px rgba(0, 255, 136, 0.5);
         }
@@ -628,7 +699,7 @@
         }
 
         #zoomLevel {
-            color: #a0ffc8;
+            color: #c0ffe0;
             font-size: 14px;
             font-weight: bold;
             min-width: 45px;
@@ -679,7 +750,7 @@
                                 <li>制作装备：<span class="key">C</span>键（需要材料）</li>
                                 <li>烹饪食物：<span class="key">F</span>键（需靠近火堆）</li>
                                 <li>进食恢复：<span class="key">Q</span>键（消耗熟肉回复生命）</li>
-                                <li>休息恢复：<span class="key">R</span>键（需触碰休息点）</li>
+                                <li>休息恢复：<span class="key">R</span>键（需在休息点附近）</li>
                             </ul>
                         </div>
                     </div>
@@ -692,7 +763,7 @@
                         <div class="instruction-block-content">
                             <ul>
                                 <li>探索地图收集资源，击败野兽得材料</li>
-                                <li>生命值进食熟肉回复，或触碰休息点</li>
+                                <li>生命值进食熟肉回复，或在休息点休息</li>
                                 <li>绿色攻击圈自动攻击，击败野兽自动拾取</li>
                                 <li>可驯服狗作为伙伴，喂肉培养升级回血</li>
                                 <li>狼进入视野1秒后攻击，4秒后停止追逐</li>
@@ -772,7 +843,7 @@
             <div class="panel">
                 <h2>伙伴</h2>
                 <div id="companions">
-                    <p style="color: #a0ffc8;">暂无伙伴。驯服狗成为你的伙伴！</p>
+                    <p style="color: #c0ffe0;">暂无伙伴。驯服狗成为你的伙伴！</p>
                 </div>
             </div>
         </div>
@@ -967,8 +1038,8 @@
                 ).replace(/\n/g, '<br>');
                 messageOverlay.innerHTML = `<div style="
                     background: rgba(30, 60, 40, 0.9);
-                    color: #a0ffc8;
-                    border: 1px solid #2a5c3d;
+                    color: #c0ffe0;
+                    border: 1px solid #1a472a;
                     border-radius: 6px;
                     padding: 10px 15px;
                     margin-bottom: 8px;
@@ -2413,22 +2484,7 @@
         }
 
         function checkRestPointCollisions() {
-            for (let restPoint of restPoints) {
-                if (restPoint.used) continue;
-
-                const dx = restPoint.x - player.x;
-                const dy = restPoint.y - player.y;
-                const distance = Math.sqrt(dx*dx + dy*dy);
-
-                if (distance < TILE_SIZE * 1.5) {
-                    // Player touched rest point
-                    restPoint.used = true;
-                    player.health = player.maxHealth;
-                    player.energy = player.maxEnergy;
-                    showMessage("触碰休息点位！生命值和体力已完全恢复。");
-                    updateUI();
-                }
-            }
+            // 此函数现在为空，休息点恢复需要通过休息按钮主动触发
         }
 
         // ====================
@@ -2489,7 +2545,7 @@
                     companionsEl.appendChild(companionEl);
                 }
             } else {
-                companionsEl.innerHTML = '<p style="color: #a0ffc8;">暂无伙伴。驯服狗成为你的伙伴！</p>';
+                companionsEl.innerHTML = '<p style="color: #c0ffe0;">暂无伙伴。驯服狗成为你的伙伴！</p>';
             }
         }
 
@@ -2524,7 +2580,7 @@
             updateBeasts();
             updateFires();
             checkItemCollisions();
-            checkRestPointCollisions();
+            // checkRestPointCollisions() removed - rest points now require manual activation
             updateMessageSystem(); // Update message display
 
             // Draw everything
@@ -2957,29 +3013,33 @@
                 return;
             }
 
-            // Check if player is near any rest point
-            let isNearRestPoint = false;
+            // Check if player is near any unused rest point
+            let nearestRestPoint = null;
+            let minDistance = Infinity;
             for (let restPoint of restPoints) {
+                if (restPoint.used) continue;
+
                 const dx = restPoint.x - player.x;
                 const dy = restPoint.y - player.y;
                 const distance = Math.sqrt(dx*dx + dy*dy);
 
-                if (distance < TILE_SIZE * 1.5) {
-                    isNearRestPoint = true;
-                    break;
+                if (distance < TILE_SIZE * 1.5 && distance < minDistance) {
+                    minDistance = distance;
+                    nearestRestPoint = restPoint;
                 }
             }
 
-            if (!isNearRestPoint) {
-                showMessage("需要在休息点附近才能休息！");
+            if (!nearestRestPoint) {
+                showMessage("需要在未使用的休息点附近才能休息！");
                 return;
             }
 
-            // Player is not moving and near a rest point
-            player.energy = Math.min(player.maxEnergy, player.energy + 30);
-            player.health = Math.min(player.maxHealth, player.health + 5);
+            // Player is not moving and near an unused rest point
+            nearestRestPoint.used = true;
+            player.health = player.maxHealth;
+            player.energy = player.maxEnergy;
             updateUI();
-            showMessage("在休息点休息... 体力恢复了30点，生命值恢复了5点。");
+            showMessage("在休息点休息... 生命值和体力已完全恢复！");
         }
 
         // ====================
@@ -2987,6 +3047,24 @@
         // ====================
         function init() {
             generateMap();
+
+            // Clear beasts and items within double attack range of player on game start
+            const CLEAR_RADIUS = TILE_SIZE * 4; // Double attack range
+            // Clear beasts
+            beasts = beasts.filter(beast => {
+                const dx = beast.x - player.x;
+                const dy = beast.y - player.y;
+                const distance = Math.sqrt(dx*dx + dy*dy);
+                return distance >= CLEAR_RADIUS;
+            });
+            // Clear items
+            items = items.filter(item => {
+                const dx = item.x - player.x;
+                const dy = item.y - player.y;
+                const distance = Math.sqrt(dx*dx + dy*dy);
+                return distance >= CLEAR_RADIUS;
+            });
+
             // Mark initial area as explored
             updateExploredMap();
             updateUI();
@@ -3096,6 +3174,23 @@
 
             // Regenerate map
             generateMap();
+
+            // Clear beasts and items within double attack range of player on restart
+            const CLEAR_RADIUS = TILE_SIZE * 4; // Double attack range
+            // Clear beasts
+            beasts = beasts.filter(beast => {
+                const dx = beast.x - player.x;
+                const dy = beast.y - player.y;
+                const distance = Math.sqrt(dx*dx + dy*dy);
+                return distance >= CLEAR_RADIUS;
+            });
+            // Clear items
+            items = items.filter(item => {
+                const dx = item.x - player.x;
+                const dy = item.y - player.y;
+                const distance = Math.sqrt(dx*dx + dy*dy);
+                return distance >= CLEAR_RADIUS;
+            });
 
             // Mark initial area as explored
             updateExploredMap();
